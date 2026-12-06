@@ -22,3 +22,18 @@ Run `.venv/bin/python problem3/interpolate.py trial --index N` for each N from 0
 ```sh
 .venv/bin/python problem3/interpolate.py score
 ```
+
+## MHD additions with positive vacuum well
+
+Adding three boundaries with zero normalized violation raises official hypervolume from **129.796069251409** to **130.265705603652** (+0.36183%). Two inherited points still use tolerance and one inherited point fails the official feasibility test. For comparison, the three tolerance-dependent additions on the other branch reached 131.915011445378 (+1.63252%). The two experiments use the same four original boundaries. [Published reference](https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/blob/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/mhd_stable/2025-07-02T07-38-21.817193_mhd_stable_results.json)
+
+The search varied the mixing fraction between archived boundaries 1 and 3 (zero-based indices). It required positive vacuum well and zero normalized violation for every addition.
+
+| Fraction | Vacuum well | Normalized violation | Included |
+|---:|---:|---:|---|
+| 0.025 | +0.0001936789 | 0.0000000000 | Yes |
+| 0.050 | +0.0001443590 | 0.0000000000 | Yes |
+| 0.100 | +0.0000468327 | 0.0000000000 | Yes |
+| 0.150 | -0.0000463944 | 0.0004639438 | No |
+
+Run `python problem3/interpolate.py trial --positive-well --index N` for indices 0 through 3 to repeat the high-fidelity screen. The last trial emitted a SciPy cross-section root-finder progress warning and exceeded the nominal well limit. The set score was evaluated from a fresh clone of commit `fc46df1cc001ac5520fc26e131d6659688c12e07` with the published ConStellaration 0.2.6 package in the audited CPython 3.11.18 environment. Reproduce it with `python problem3/interpolate.py score --positive-well`. [Full score and boundaries](evidence/well-front.json) · [Raw trial evidence](evidence/well-trials.json) · [Video](evidence/well-front.mp4)

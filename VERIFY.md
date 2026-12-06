@@ -62,3 +62,7 @@ cd repo
 SciPy emitted a cross-section `fsolve` progress warning during the MHD-stable evaluation. The evaluator returned all points and the comparison exited successfully.
 
 The baseline and candidate result objects for every benchmark exactly matched the preceding branch transcript. The fresh output includes both generated single-design boundaries, the added MHD-stable boundary, every objective and normalized violation, and timings. [Fresh run JSON](evidence/verification.json)
+
+## Positive-well MHD follow-up
+
+Three additions with zero normalized violation yield hypervolume 130.265705603652 (+0.36183% against the archive). Two retained archival points rely on tolerance. [Replay, trials and feasibility checks](problem3/README.md#mhd-additions-with-positive-vacuum-well)
