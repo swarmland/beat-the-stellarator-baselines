@@ -19,3 +19,7 @@ From the same environment, run `.venv/bin/python problem1/improve.py`. The deter
 ## Candidate with positive nominal margins
 
 Run `.venv/bin/python problem1/strict.py` to reconstruct and score the six-coefficient radial correction to the first improved design. The search estimated the gradients of maximum elongation and the three raw constraints using one-sided steps of 0.00003 and the high-fidelity forward model. A linear program minimized the predicted elongation within a box of radius 0.0003. The target limits were 3.99975 for aspect ratio, −0.50015 for triangularity, and 0.3001 for absolute edge transform per period. The replay applies the resulting rounded steps and reports measurements from the official evaluator and forward model.
+
+## Radial step-length sweep
+
+Run `.venv/bin/python problem1/scale_sweep.py` to multiply the six radial corrections by 2, 4 and 8. Every trial starts from the same single-coordinate design. The script prints the full generated Fourier boundary, official score and measured margins for each scale. It selects the highest score among trials with positive slack at all three nominal limits and requires an improvement over the recorded scale-1 design.
