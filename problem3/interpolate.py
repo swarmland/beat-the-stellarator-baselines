@@ -15,6 +15,9 @@ ROOT = Path(__file__).parent
 TRIALS = ((1, 3, .25), (1, 3, .5), (1, 3, .75), (1, 2, .25), (1, 2, .5), (2, 0, .25))
 
 
+STRICT_TRIALS = tuple((1, 3, t) for t in (0.025, 0.05, 0.10, 0.15))
+
+
 def interpolate(parents, i, j, fraction):
     first, second = parents[i], parents[j]
     if first.n_field_periods != second.n_field_periods or not (
@@ -34,7 +37,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("trial", "score"))
     parser.add_argument("--index", type=int, choices=range(len(TRIALS)))
+    parser.add_argument("--positive-well", action="store_true", help="Require strictly positive well and zero violation for additions")
     args = parser.parse_args()
+    specs = STRICT_TRIALS if args.positive_well else TRIALS
     raw = (ROOT / "reference.json").read_bytes()
     if hashlib.sha256(raw).hexdigest() != SHA256:
         raise ValueError("Reference checksum mismatch")
@@ -45,7 +50,9 @@ def main():
     if args.mode == "trial":
         if args.index is None:
             parser.error("trial requires --index")
-        spec = TRIALS[args.index]
+        if args.index >= len(specs):
+            parser.error("index outside the selected trial series")
+        spec = specs[args.index]
         shape = interpolate(parents, *spec)
         m, _ = forward_model.forward_model(shape, settings=forward_model.ConstellarationSettings.default_high_fidelity())
         print(json.dumps({
@@ -60,10 +67,13 @@ def main():
         }, indent=2))
         return
 
-    trials = json.loads((ROOT / "evidence/interpolation-trials.json").read_text())
-    if [tuple(t["mixture"]) for t in trials] != list(TRIALS):
+    filename = "well-trials.json" if args.positive_well else "interpolation-trials.json"
+    trials = json.loads((ROOT / "evidence" / filename).read_text())
+    if [tuple(t["mixture"]) for t in trials] != list(specs):
         raise ValueError("Trial evidence disagrees with configured mixtures")
     chosen = [t["mixture"] for t in trials if t["feasible"]]
+    if args.positive_well:
+        chosen = [t["mixture"] for t in trials if t["violation"] == 0 and t["constraints"]["vacuum_well"] > 0]
     additions = [interpolate(parents, *spec) for spec in chosen]
     result = problem.evaluate(parents + additions)
     gain = result.score / archive["score"] - 1
@@ -73,7 +83,10 @@ def main():
         "added_boundaries": [json.loads(x.model_dump_json()) for x in additions],
         "scoring_seconds": time.monotonic() - start,
     }, indent=2))
-    if not additions or max(result.feasibility[len(parents):]) > problems._DEFAULT_RELATIVE_TOLERANCE or gain < .01:
+    if args.positive_well:
+        if not additions or any(result.feasibility[len(parents):]) or gain <= 0:
+            raise SystemExit("Zero-violation or positive-gain check failed")
+    elif not additions or max(result.feasibility[len(parents):]) > problems._DEFAULT_RELATIVE_TOLERANCE or gain < .01:
         raise SystemExit("Feasibility or one-percent gain check failed")
 
 
