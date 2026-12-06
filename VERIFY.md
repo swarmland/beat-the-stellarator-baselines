@@ -1,6 +1,8 @@
 # Independent benchmark verification
 
-All three candidates beat their archived and freshly replayed baselines on December 6, 2026. The official evaluator accepted each added boundary. Problem 3 compares set hypervolumes.
+The gains are small, on the order of one part in 10,000. Relative to the published scores they are **+0.01148% geometric, +0.02920% simple-to-build QI and +0.00621% MHD-stable hypervolume**. The simple-to-build candidate exceeds three nominal limits (aspect ratio, QI residual and mirror ratio). It passes only under the official 0.01 normalized-violation tolerance, with violation 0.00744404.
+
+**The published simple-to-build baseline also relies on that tolerance.** Its archived violation is 0.00903442. On replay its log₁₀ QI residual was −3.96386239 (limit ≤ −4) and its edge mirror ratio was 0.20030532 (limit ≤ 0.2). Its aspect ratio was 9.99999605, inside the nominal limit of 10. [Baseline measurements](evidence/verification.json)
 
 | Benchmark | Published baseline | Fresh baseline | Fresh candidate | Gain over published |
 |---|---:|---:|---:|---:|
