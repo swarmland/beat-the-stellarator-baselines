@@ -70,3 +70,7 @@ Three additions with zero normalized violation yield hypervolume 130.26570560365
 ## Repaired MHD midpoint
 
 Adding the repaired midpoint yields 131.414718370383 hypervolume (+1.24707% against the archive). All four additions have zero normalized violation. Two inherited points use tolerance. [Full score, midpoint constraints and reproducibility](problem3/README.md#repaired-midpoint-with-positive-vacuum-well)
+
+## Entirely strict MHD front
+
+All seven official normalized violations are zero. The set hypervolume is 130.782643092437 (+0.76010% over the published archive). [Raw constraints for every member and official replay](problem3/README.md#entirely-strict-seven-boundary-mhd-front)

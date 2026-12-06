@@ -55,3 +55,23 @@ At the 50% mixture between archived boundaries 1 and 3, the unmodified vacuum we
 A fresh remote clone at `82d28d94626b575fa2eedd647fe0bb5b48e39b55` used the audited ConStellaration 0.2.6 wheel in CPython 3.11.18. From the root, run `python problem3/repair.py trial --index 2` for the selected boundary and `python problem3/repair.py score` for the complete eight-boundary set. Trial indices 0 through 8 reproduce the screening measurements. These deterministic runs use the pinned archive and require no seed. [Official set replay](evidence/repaired-front.json) · [Raw midpoint replay](evidence/repaired-midpoint.json) · [Video](evidence/repaired-front.mp4)
 
 SciPy emitted a cross-section root-finder progress warning during the full set evaluation. The evaluator returned all eight objective pairs and violations.
+
+## Entirely strict seven-boundary MHD front
+
+The official evaluator gives **130.782643092437** hypervolume against **129.796069251409** published (+0.98657384, **+0.76010%**). All seven normalized violations are zero. All seven vacuum wells are positive. The published set includes two points that need the official 0.01 tolerance. [Published archive](https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/blob/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/mhd_stable/2025-07-02T07-38-21.817193_mhd_stable_results.json)
+
+The new set drops the infeasible archived boundary 0, keeps archived boundary 1, and replaces archived boundaries 2 and 3. The same signed three-coefficient correction repairs the QI limit for boundary 2 and the vacuum well for boundary 3 at different amplitudes. The other four members are the three small mixtures of archived parents 1 and 3 and their repaired midpoint. All indices are zero based.
+
+| Set member | Absolute edge transform ≥ 0.25 | log₁₀ QI ≤ −3.5 | Mirror ratio ≤ 0.25 | Flux compression ≤ 0.9 | Vacuum well ≥ 0 |
+|---|---:|---:|---:|---:|---:|
+| Archived 1 | 0.25470143 | -3.57369333 | 0.24505435 | 0.88214435 | +0.00024313 |
+| Repaired 2 | 0.25557394 | -3.51165795 | 0.24897316 | 0.88115762 | +0.00098930 |
+| Repaired 3 | 0.25079273 | -3.62989212 | 0.22052763 | 0.86838949 | +0.00015671 |
+| Mixture 0.025 | 0.25453392 | -3.58323445 | 0.24415714 | 0.88351277 | +0.00019368 |
+| Mixture 0.050 | 0.25436670 | -3.59092740 | 0.24329672 | 0.88044183 | +0.00014436 |
+| Mixture 0.100 | 0.25403683 | -3.60519738 | 0.24162290 | 0.88623450 | +0.00004683 |
+| Repaired midpoint | 0.25164004 | -3.62901555 | 0.24193700 | 0.87697017 | +0.00026508 |
+
+The table uses high-fidelity trial measurements. The full set replay recomputed all objective pairs and normalized violations from the exact boundaries. A fresh remote clone at `0a3ecdf558707777440ff6a927d1c4e68622aac8` ran `python problem3/all_strict.py score` with the published ConStellaration 0.2.6 wheel in the audited CPython 3.11.18 environment. Run `python problem3/all_strict.py trial --index N` for indices 0 through 9 to reproduce the parent checks. The experiment uses fixed coefficients and no random seed. [Selection and amplitudes](all-strict-design.json) · [Parent trial log](evidence/all-strict-trials.json) · [Full set and boundaries](evidence/all-strict-front.json) · [Video](evidence/all-strict-front.mp4)
+
+SciPy emitted a cross-section root-finder progress warning during the set evaluation. The scorer returned all seven objective pairs and violations.
