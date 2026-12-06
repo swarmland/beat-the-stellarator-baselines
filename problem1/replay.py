@@ -16,12 +16,16 @@ SOURCE = (
 SHA256 = "99449a115231e70d3b4c6a45df53d64d55a9f5bff304bd2b412f3ddea7b38c0d"
 
 
-def main():
+def load_reference():
     raw = Path(__file__).with_name("reference.json").read_bytes()
     if hashlib.sha256(raw).hexdigest() != SHA256:
         raise ValueError("Reference record checksum mismatch")
     reference = json.loads(raw)
     boundary = SurfaceRZFourier.model_validate_json(reference["boundary_json"])
+    return reference, boundary
+
+
+def evaluate(boundary):
     problem = problems.GeometricalProblem()
     start = time.monotonic()
     result = problem.evaluate(boundary)
@@ -30,22 +34,25 @@ def main():
     # same high-fidelity forward model again to report the underlying metrics.
     settings = forward_model.ConstellarationSettings.default_high_fidelity_skip_qi()
     metrics, _ = forward_model.forward_model(boundary, settings=settings)
-    differences = {
-        key: getattr(result, key) - reference[key]
-        for key in ("objective", "feasibility", "score")
-    }
-    print(json.dumps({
-        "reference": SOURCE, "sha256": SHA256, "scoring_seconds": score_seconds,
-        "total_seconds": time.monotonic() - start, "result": result.model_dump(),
-        "difference_from_archive": differences, "feasible": problem.is_feasible(metrics),
+    return {
+        "scoring_seconds": score_seconds, "total_seconds": time.monotonic() - start,
+        "result": result.model_dump(), "feasible": problem.is_feasible(metrics),
         "constraints": {key: getattr(metrics, key) for key in (
             "aspect_ratio", "average_triangularity", "edge_rotational_transform_over_n_field_periods"
         )},
-    }, indent=2))
+    }
+
+
+def main():
+    reference, boundary = load_reference()
+    report = evaluate(boundary)
+    result = report["result"]
+    differences = {key: result[key] - reference[key] for key in ("objective", "feasibility", "score")}
+    print(json.dumps(dict(report, reference=SOURCE, sha256=SHA256, difference_from_archive=differences), indent=2))
     # Match Table 4 within half of the last reported decimal place.
-    if not (problem.is_feasible(metrics)
-            and math.isclose(result.objective, 1.27, abs_tol=0.005)
-            and math.isclose(result.feasibility, 0.0002, abs_tol=0.00005)
+    if not (report["feasible"]
+            and math.isclose(result["objective"], 1.27, abs_tol=0.005)
+            and math.isclose(result["feasibility"], 0.0002, abs_tol=0.00005)
             and abs(differences["score"]) <= 0.00005 / 9):
         raise SystemExit("Reference comparison failed")
 
