@@ -1,0 +1,25 @@
+{
+  "scoring_seconds": 56.821529124863446,
+  "total_seconds": 113.04356408305466,
+  "result": {
+    "objective": 8.614460544522844,
+    "minimize_objective": false,
+    "feasibility": 0.009034402363434668,
+    "score": 0.4307230272261422
+  },
+  "feasible": true,
+  "constraints": {
+    "aspect_ratio": 9.999996047613154,
+    "edge_rotational_transform_over_n_field_periods": 0.253643532603433,
+    "log10_qi": -3.9638623905462613,
+    "edge_magnetic_mirror_ratio": 0.2003053241728473,
+    "max_elongation": 4.587600197326107
+  },
+  "reference": "https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/resolve/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/simple_to_build/2025-07-01T19-59-48.038381_simple_to_build_results.json",
+  "boundary_sha256_including_record": "c0d5c151af8e9da214bfeea7b44bb7abf26ecfae9115c0ad95fa28453da192aa",
+  "difference_from_archive": {
+    "objective": -5.563010496700826e-07,
+    "score": -2.7815052483504132e-08,
+    "feasibility": -1.6720648310375452e-08
+  }
+}
