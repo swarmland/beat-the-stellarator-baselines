@@ -66,3 +66,7 @@ The baseline and candidate result objects for every benchmark exactly matched th
 ## Positive-well MHD follow-up
 
 Three additions with zero normalized violation yield hypervolume 130.265705603652 (+0.36183% against the archive). Two retained archival points rely on tolerance. [Replay, trials and feasibility checks](problem3/README.md#mhd-additions-with-positive-vacuum-well)
+
+## Repaired MHD midpoint
+
+Adding the repaired midpoint yields 131.414718370383 hypervolume (+1.24707% against the archive). All four additions have zero normalized violation. Two inherited points use tolerance. [Full score, midpoint constraints and reproducibility](problem3/README.md#repaired-midpoint-with-positive-vacuum-well)
