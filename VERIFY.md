@@ -62,3 +62,7 @@ cd repo
 SciPy emitted a cross-section `fsolve` progress warning during the MHD-stable evaluation. The evaluator returned all points and the comparison exited successfully.
 
 The baseline and candidate result objects for every benchmark exactly matched the preceding branch transcript. The fresh output includes both generated single-design boundaries, the added MHD-stable boundary, every objective and normalized violation, and timings. [Fresh run JSON](evidence/verification.json)
+
+## Strictly feasible Simple-to-build follow-up
+
+The follow-up design scores 0.432195528374 (+0.34186% over the archive). The official normalized violation is zero and all five raw constraints have positive slack. [Fresh replay and feasibility table](problem2/README.md#strictly-feasible-follow-up)
