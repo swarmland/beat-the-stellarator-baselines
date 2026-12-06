@@ -1,0 +1,122 @@
+[
+  {
+    "index": 0,
+    "mixture": [
+      1,
+      0,
+      0.25
+    ],
+    "objectives": [
+      [
+        6.1664749949071584,
+        false
+      ],
+      [
+        8.385580953420943,
+        true
+      ]
+    ],
+    "violation": 0.011341831152816116,
+    "vacuum_well": -0.0011341831152816117,
+    "absolute_edge_transform": 0.2535528418370849,
+    "log10_qi": -3.467876570302877,
+    "mirror_ratio": 0.24840657980868988,
+    "flux_compression": 0.8965711379582769
+  },
+  {
+    "index": 1,
+    "mixture": [
+      1,
+      0,
+      0.5
+    ],
+    "objectives": [
+      [
+        6.872493506955758,
+        false
+      ],
+      [
+        8.8721660436591,
+        true
+      ]
+    ],
+    "violation": 0.034691395483759484,
+    "vacuum_well": -0.0028471282721159188,
+    "absolute_edge_transform": 0.2524969043619539,
+    "log10_qi": -3.378580115806842,
+    "mirror_ratio": 0.2484722965261967,
+    "flux_compression": 0.9176938033691807
+  },
+  {
+    "index": 2,
+    "mixture": [
+      1,
+      0,
+      0.75
+    ],
+    "objectives": [
+      [
+        7.674420266033444,
+        false
+      ],
+      [
+        9.40165293491188,
+        true
+      ]
+    ],
+    "violation": 0.028379216033977698,
+    "vacuum_well": -0.00283792160339777,
+    "absolute_edge_transform": 0.2528833927416016,
+    "log10_qi": -3.443437761532847,
+    "mirror_ratio": 0.24669707160254603,
+    "flux_compression": 0.9172849700751702
+  },
+  {
+    "index": 3,
+    "mixture": [
+      5,
+      6,
+      0.5
+    ],
+    "objectives": [
+      [
+        9.260344271980866,
+        false
+      ],
+      [
+        10.519303547752134,
+        true
+      ]
+    ],
+    "violation": 0.0,
+    "vacuum_well": 9.0454706953257e-05,
+    "absolute_edge_transform": 0.25276709096763,
+    "log10_qi": -3.6571336109650088,
+    "mirror_ratio": 0.24052849403563442,
+    "flux_compression": 0.889582839598619
+  },
+  {
+    "index": 4,
+    "mixture": [
+      6,
+      2,
+      0.5
+    ],
+    "objectives": [
+      [
+        10.52516209841008,
+        false
+      ],
+      [
+        11.419121337331715,
+        true
+      ]
+    ],
+    "violation": 0.0,
+    "vacuum_well": 3.309486019052071e-05,
+    "absolute_edge_transform": 0.25078570704837766,
+    "log10_qi": -3.668574916109757,
+    "mirror_ratio": 0.23069993028261523,
+    "flux_compression": 0.872932332633099
+  }
+]
