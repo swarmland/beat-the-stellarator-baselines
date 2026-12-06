@@ -75,3 +75,23 @@ The new set drops the infeasible archived boundary 0, keeps archived boundary 1,
 The table uses high-fidelity trial measurements. The full set replay recomputed all objective pairs and normalized violations from the exact boundaries. A fresh remote clone at `0a3ecdf558707777440ff6a927d1c4e68622aac8` ran `python problem3/all_strict.py score` with the published ConStellaration 0.2.6 wheel in the audited CPython 3.11.18 environment. Run `python problem3/all_strict.py trial --index N` for indices 0 through 9 to reproduce the parent checks. The experiment uses fixed coefficients and no random seed. [Selection and amplitudes](all-strict-design.json) · [Parent trial log](evidence/all-strict-trials.json) · [Full set and boundaries](evidence/all-strict-front.json) · [Video](evidence/all-strict-front.mp4)
 
 SciPy emitted a cross-section root-finder progress warning during the set evaluation. The scorer returned all seven objective pairs and violations.
+
+## Filling gaps in the strict MHD front
+
+Two new midpoints raise official hypervolume from **130.782643092437** to **131.387295326439** (+0.60465223). The new front is **+1.22594%** above the published 129.796069251409. All nine boundaries have zero normalized violation. Three candidate mixtures in the lower-aspect-ratio gap failed even the official 0.01 tolerance and were excluded. [Published archive](https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/blob/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/mhd_stable/2025-07-02T07-38-21.817193_mhd_stable_results.json)
+
+Parent numbers below index the [seven strict boundaries](evidence/all-strict-front.json), starting from zero. The row order is the trial index. The two accepted midpoints both have positive vacuum wells. All three rejected mixtures have negative wells and exceed the QI limit. The 0.50 and 0.75 mixtures of parents 1 and 0 also exceed the compression limit.
+
+| Parents | Fraction | Absolute edge transform ≥ 0.25 | log₁₀ QI ≤ −3.5 | Mirror ≤ 0.25 | Compression ≤ 0.9 | Well ≥ 0 | Violation |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1, 0 | 0.25 | 0.25355284 | -3.46787657 | 0.24840658 | 0.89657114 | -0.00113418 | 0.01134183 |
+| 1, 0 | 0.50 | 0.25249690 | -3.37858012 | 0.24847230 | 0.91769380 | -0.00284713 | 0.03469140 |
+| 1, 0 | 0.75 | 0.25288339 | -3.44343776 | 0.24669707 | 0.91728497 | -0.00283792 | 0.02837922 |
+| 5, 6 | 0.50 | 0.25276709 | -3.65713361 | 0.24052849 | 0.88958284 | 0.00009045 | 0.00000000 |
+| 6, 2 | 0.50 | 0.25078571 | -3.66857492 | 0.23069993 | 0.87293233 | 0.00003309 | 0.00000000 |
+
+A fresh clone of commit `9394889` used the published ConStellaration 0.2.6 evaluator in CPython 3.11.18. Use `python problem3/gaps.py trial --index N` for indices 0–4 and `python problem3/gaps.py score` for the complete nine-boundary set. The script verifies the parent record checksum and uses fixed Fourier interpolation without random draws. [Five raw trials](evidence/strict-gap-trials.json) · [Official set score and added boundaries](evidence/strict-gap-front.json) · [Video](evidence/strict-gap-front.mp4)
+
+SciPy emitted a cross-section root-finder progress warning. The official evaluator returned all nine objective pairs and violations.
+
+![Objective pairs for the seven- and nine-member strict fronts and the three rejected mixtures](evidence/strict-gap-front.png)
