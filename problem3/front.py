@@ -17,10 +17,7 @@ SOURCE = (
 SHA256 = "39a7f5052e640c01eee4a38e60bb667e155b607418b573acaffa49f8ca67bcbd"
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["baseline", "extended"])
-    mode = parser.parse_args().mode
+def load_reference():
     raw = Path(__file__).with_name("reference.json").read_bytes()
     if hashlib.sha256(raw).hexdigest() != SHA256:
         raise ValueError("Reference record checksum mismatch")
@@ -28,6 +25,14 @@ def main():
     boundaries = [
         SurfaceRZFourier.model_validate_json(item) for item in json.loads(reference["boundary_json"])
     ]
+    return reference, boundaries
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=["baseline", "extended"])
+    mode = parser.parse_args().mode
+    reference, boundaries = load_reference()
     if mode == "extended":
         candidate = boundaries[1].model_copy(deep=True)
         candidate.r_cos[1, candidate.r_cos.shape[1] // 2] += 0.00005
