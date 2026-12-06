@@ -15,3 +15,7 @@ The official evaluator minimizes maximum elongation. The three constraints cover
 ## Generate the improved boundary
 
 From the same environment, run `.venv/bin/python problem1/improve.py`. The deterministic step adds 0.0002 to the radial cosine coefficient with poloidal index 1 and toroidal index 0 (array column 4). The script scores the original and generated boundaries, prints the full candidate and all three measured constraint values, and exits unsuccessfully if the candidate fails to beat either baseline score. The search used the first successful step from the ordered trial sizes +0.0002, −0.0002, +0.0001 and −0.0001. It uses no random numbers.
+
+## Candidate with positive nominal margins
+
+Run `.venv/bin/python problem1/strict.py` to reconstruct and score the six-coefficient radial correction to the first improved design. The search estimated the gradients of maximum elongation and the three raw constraints using one-sided steps of 0.00003 and the high-fidelity forward model. A linear program minimized the predicted elongation within a box of radius 0.0003. The target limits were 3.99975 for aspect ratio, −0.50015 for triangularity, and 0.3001 for absolute edge transform per period. The replay applies the resulting rounded steps and reports measurements from the official evaluator and forward model.
