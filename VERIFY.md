@@ -74,3 +74,7 @@ Adding the repaired midpoint yields 131.414718370383 hypervolume (+1.24707% agai
 ## Entirely strict MHD front
 
 All seven official normalized violations are zero. The set hypervolume is 130.782643092437 (+0.76010% over the published archive). [Raw constraints for every member and official replay](problem3/README.md#entirely-strict-seven-boundary-mhd-front)
+
+## Nine-boundary strict MHD front
+
+The official score is 131.387295326439 (+1.22594% against the archive). All nine normalized violations are zero. [Trial limits and clean full-set replay](problem3/README.md#filling-gaps-in-the-strict-mhd-front)
