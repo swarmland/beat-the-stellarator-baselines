@@ -23,6 +23,8 @@ Run `.venv/bin/python problem3/interpolate.py trial --index N` for each N from 0
 .venv/bin/python problem3/interpolate.py score
 ```
 
+The Pareto screen retains feasible interpolations that are nondominated by the feasible archived points or other eligible trials. In a fresh replay it selected the 0.25, 0.50 and 0.75 mixtures of parents 1 and 3. The official hypervolume is 131.915011445378, up 1.63252% over the published score. Each selected mixture has a slightly negative vacuum well and uses the official tolerance. The three rejected trials remain in the report. SciPy emitted a cross-section progress warning and returned every objective pair. [Clean score and screening decisions](evidence/anchor-selection-confirmation.json)
+
 ## MHD additions with positive vacuum well
 
 Adding three boundaries with zero normalized violation raises official hypervolume from **129.796069251409** to **130.265705603652** (+0.36183%). Two inherited points still use tolerance and one inherited point fails the official feasibility test. For comparison, the three tolerance-dependent additions on the other branch reached 131.915011445378 (+1.63252%). The two experiments use the same four original boundaries. [Published reference](https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/blob/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/mhd_stable/2025-07-02T07-38-21.817193_mhd_stable_results.json)
