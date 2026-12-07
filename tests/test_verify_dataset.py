@@ -19,7 +19,7 @@ class VerificationTests(unittest.TestCase):
         cls.violations = [0] * cls.record["count"]
 
     def test_every_boundary_matches_manifest(self):
-        self.assertEqual(sum(len(boundaries) for _, _, boundaries in self.entries), 11)
+        self.assertEqual(sum(len(boundaries) for _, _, boundaries in self.entries), 14)
 
     def test_cli_fails_on_corrupt_boundary_before_evaluation(self):
         with TemporaryDirectory() as directory:

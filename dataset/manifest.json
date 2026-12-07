@@ -42,11 +42,11 @@
     },
     "mhd_stable": {
       "file": "mhd_stable.json",
-      "sha256": "14a6ac0bcf42853e48186c44da4d7a84640b02fd18a146104acb11aaa03a6df8",
-      "count": 9,
+      "sha256": "786fa5e294e95174cbb839c3958cf277093b13f5bf3713cad477d41b61a1980e",
+      "count": 12,
       "published_source": "https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/resolve/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/mhd_stable/2025-07-02T07-38-21.817193_mhd_stable_results.json",
       "published_score": 129.796069251409,
-      "expected_score": 131.38729532643924,
+      "expected_score": 132.06731054759973,
       "expected_objectives": [
         [
           [
@@ -137,11 +137,40 @@
             11.419121337331715,
             true
           ]
+        ],
+        [
+          [
+            5.700734779852706,
+            false
+          ],
+          [
+            8.024633392740876,
+            true
+          ]
+        ],
+        [
+          [
+            5.809314255329518,
+            false
+          ],
+          [
+            8.112628673726114,
+            true
+          ]
+        ],
+        [
+          [
+            8.32262941579975,
+            false
+          ],
+          [
+            9.864690219638966,
+            true
+          ]
         ]
       ],
       "derivation_records": [
-        "problem3/evidence/all-strict-confirmation.json",
-        "problem3/evidence/strict-gap-confirmation.json"
+        "problem3/evidence/lower-gap-front.json"
       ]
     }
   }

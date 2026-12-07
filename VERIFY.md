@@ -42,3 +42,7 @@ SciPy emitted a cross-section root-finder progress warning during evaluation. Th
 ## Replaying the original comparisons
 
 Run `python compare.py --jobs 3` to reproduce the original smaller gains. The machine-readable report now includes the pinned source URL, evaluator version, relative gain and added boundary’s normalized violation for each benchmark. The original Simple-to-build candidate exceeds three nominal limits. Its violation is 0.00744404, and the published reference also relies on tolerance, with archived violation 0.00903442. On MHD, the addition has zero violation, two inherited members rely on tolerance and one is excluded. The clean rerun completed despite a SciPy cross-section progress warning. [Original-design clean replay](evidence/historical-comparison-replay.json)
+
+## Portable lower-gap MHD extension
+
+The twelve-boundary strict dataset scores 132.067310547600, up 1.74985% over the published MHD score. All twelve official violations are zero. [Full replay](problem3/evidence/lower-gap-front.json) · [Portable dataset](dataset/README.md)
