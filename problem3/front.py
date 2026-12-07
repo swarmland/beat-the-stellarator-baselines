@@ -17,10 +17,7 @@ SOURCE = (
 SHA256 = "39a7f5052e640c01eee4a38e60bb667e155b607418b573acaffa49f8ca67bcbd"
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["baseline", "extended"])
-    mode = parser.parse_args().mode
+def replay(mode):
     raw = Path(__file__).with_name("reference.json").read_bytes()
     if hashlib.sha256(raw).hexdigest() != SHA256:
         raise ValueError("Reference record checksum mismatch")
@@ -64,13 +61,49 @@ def main():
             "vacuum_well": metrics.vacuum_well,
         }
         report["candidate_boundary"] = json.loads(candidate.model_dump_json())
-    print(json.dumps(report, indent=2))
+    return report
+
+
+def check_replay(report):
+    mode = report["mode"]
+    objective_deltas = report["reference_objective_deltas"]
+    violation_deltas = report["reference_violation_deltas"]
     if max(abs(v) for point in objective_deltas for v in point) > 1e-4 or max(map(abs, violation_deltas)) > 1e-6:
         raise SystemExit("Reference point comparison failed")
     if mode == "baseline" and abs(report["score_delta_from_archive"]) > 1e-4:
         raise SystemExit("Reference hypervolume comparison failed")
     if mode == "extended" and not (report["candidate_feasible"] and report["score_delta_from_archive"] > 1e-4):
         raise SystemExit("Feasible hypervolume gain did not exceed the reference replay tolerance")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=["baseline", "extended", "compare"])
+    mode = parser.parse_args().mode
+    if mode != "compare":
+        report = replay(mode)
+        print(json.dumps(report, indent=2))
+        check_replay(report)
+        return
+
+    baseline = replay("baseline")
+    extended = replay("extended")
+    gain = extended["result"]["score"] - baseline["result"]["score"]
+    tolerance = problems._DEFAULT_RELATIVE_TOLERANCE
+    print(json.dumps({
+        "baseline": baseline, "extended": extended, "gain_over_replay": gain,
+        "official_feasibility_tolerance": tolerance,
+        "archived_boundary_indices_excluded": [
+            i for i, v in enumerate(baseline["result"]["feasibility"]) if v > tolerance
+        ],
+        "archived_boundary_indices_using_tolerance": [
+            i for i, v in enumerate(baseline["result"]["feasibility"]) if 0 < v <= tolerance
+        ],
+    }, indent=2))
+    check_replay(baseline)
+    check_replay(extended)
+    if gain <= 1e-4:
+        raise SystemExit("Hypervolume gain did not exceed the fresh replay tolerance")
 
 
 if __name__ == "__main__":
