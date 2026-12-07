@@ -1,0 +1,47 @@
+name: Optimize strict ConStellaration designs
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/optimize-benchmarks.yml"
+      - ".github/scripts/install-evaluator.sh"
+      - "optimize_strict.py"
+      - "problem3/optimizer-recipes.json"
+      - "verify_dataset.py"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/optimize-benchmarks.yml"
+      - ".github/scripts/install-evaluator.sh"
+      - "optimize_strict.py"
+      - "problem3/optimizer-recipes.json"
+      - "verify_dataset.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  optimize-and-verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.11.18"
+      - name: Install the pinned evaluator
+        run: bash .github/scripts/install-evaluator.sh
+      - name: Generate strict improvements
+        run: python optimize_strict.py --jobs 3 --output optimized-dataset
+      - name: Independently replay the generated dataset
+        run: python verify_dataset.py --jobs 3 --dataset optimized-dataset > optimized-scores.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: optimized-constellaration-dataset
+          path: |
+            optimized-dataset/
+            optimized-scores.json
+          if-no-files-found: error
