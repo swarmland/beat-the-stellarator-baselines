@@ -42,11 +42,11 @@
     },
     "mhd_stable": {
       "file": "mhd_stable.json",
-      "sha256": "786fa5e294e95174cbb839c3958cf277093b13f5bf3713cad477d41b61a1980e",
-      "count": 12,
+      "sha256": "b4fd048d32dd85f30d903e37eacc3b1b47790f9e5fae97dd78c639d43280246f",
+      "count": 22,
       "published_source": "https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/resolve/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/mhd_stable/2025-07-02T07-38-21.817193_mhd_stable_results.json",
       "published_score": 129.796069251409,
-      "expected_score": 132.06731054759973,
+      "expected_score": 132.13580568508775,
       "expected_objectives": [
         [
           [
@@ -167,10 +167,111 @@
             9.864690219638966,
             true
           ]
+        ],
+        [
+          [
+            8.430802574068558,
+            false
+          ],
+          [
+            9.94938240292575,
+            true
+          ]
+        ],
+        [
+          [
+            8.41212307468077,
+            false
+          ],
+          [
+            9.932316727850528,
+            true
+          ]
+        ],
+        [
+          [
+            8.390424982005037,
+            false
+          ],
+          [
+            9.915315098793053,
+            true
+          ]
+        ],
+        [
+          [
+            8.37265971024388,
+            false
+          ],
+          [
+            9.898377086904562,
+            true
+          ]
+        ],
+        [
+          [
+            8.34707290019485,
+            false
+          ],
+          [
+            9.881502267426205,
+            true
+          ]
+        ],
+        [
+          [
+            5.641245399215649,
+            false
+          ],
+          [
+            7.97253239732873,
+            true
+          ]
+        ],
+        [
+          [
+            5.6709881632911285,
+            false
+          ],
+          [
+            7.99851818055808,
+            true
+          ]
+        ],
+        [
+          [
+            5.731046292938774,
+            false
+          ],
+          [
+            8.050878795913007,
+            true
+          ]
+        ],
+        [
+          [
+            5.764887892066486,
+            false
+          ],
+          [
+            8.077255155440591,
+            true
+          ]
+        ],
+        [
+          [
+            5.841524703215121,
+            false
+          ],
+          [
+            8.13931359298121,
+            true
+          ]
         ]
       ],
       "derivation_records": [
-        "problem3/evidence/lower-gap-front.json"
+        "problem3/evidence/lower-gap-front.json",
+        "problem3/evidence/lower-gap-continuation-trials.json"
       ]
     }
   }
