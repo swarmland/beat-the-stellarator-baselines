@@ -7,3 +7,5 @@ The bundled result contains the complete July 1 boundary submitted by scadena-pf
 ## Improved design
 
 Run `.venv/bin/python problem2/improve.py` to score the archived baseline and the generated shape under identical settings. The design subtracts 0.00005 from the radial cosine coefficient at m=1, n=0. The program outputs the exact generated Fourier boundary, the five measured constraints for each shape, and their signed differences. The signed trial log includes the unsuccessful positive step.
+
+The replay reports the exact scored boundary and checks signed differences against the full-precision archive. It budgets 0.00001 for the objective, 0.000001 for score and 0.000001 for normalized violation. These comparison budgets exceed the measured solver drift while remaining below the paper’s reporting precision. The published design’s normalized violation was 0.00903442. On the fresh replay, log₁₀ QI was −3.96386239 and the edge mirror ratio was 0.20030532. Both exceed their nominal limits and are accepted under the official 0.01 tolerance. [Full fresh replay](evidence/archived-parity.json)
