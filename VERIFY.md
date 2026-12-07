@@ -1,0 +1,40 @@
+# Independent verification of the strict benchmark designs
+
+The original comparison reported small gains (+0.01148% geometric, +0.02920% Simple-to-build and +0.00621% MHD hypervolume). Its Simple-to-build design exceeded the nominal aspect-ratio, QI and mirror limits and passed only under the official 0.01 tolerance. The published Simple-to-build baseline also needed that tolerance: it exceeded the QI and mirror limits, with archived normalized violation 0.00903442. [Original comparison and source data](https://github.com/swarmland/beat-the-stellarator-baselines/blob/f1eb76d/VERIFY.md)
+
+The strict follow-up uses a scale-2 geometric correction, an eight-coefficient Simple-to-build correction and an entirely strict nine-boundary MHD front. Every submitted boundary has zero official normalized violation. The fresh run evaluated the three published reference submissions and all three replacements.
+
+| Benchmark | Published score | Fresh baseline | Fresh strict score | Relative gain over published |
+|---|---:|---:|---:|---:|
+| Geometric | [0.9694573991433482](https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/resolve/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/geometrical/2025-07-02T06-59-39.077726_geometrical_results.json) | 0.96945739914406 | 0.96965093495238 | **+0.01996%** |
+| Simple-to-build QI | [0.4307230550411947](https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/resolve/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/simple_to_build/2025-07-01T19-59-48.038381_simple_to_build_results.json) | 0.43072302722614 | 0.43219552837445 | **+0.34186%** |
+| MHD-stable hypervolume | [129.796069251409](https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/resolve/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/mhd_stable/2025-07-02T07-38-21.817193_mhd_stable_results.json) | 129.79606465684 | 131.38729532644 | **+1.22594%** |
+
+## Feasibility
+
+| Candidate | Measurement | Nominal limit | High-fidelity replay |
+|---|---|---:|---:|
+| Geometric | Aspect ratio | ≤ 4 | 3.9974128526 |
+| Geometric | Average triangularity | ≤ −0.5 | -0.5003278967 |
+| Geometric | Absolute edge transform per period | ≥ 0.3 | 0.3002523351 |
+| Simple-to-build | Aspect ratio | ≤ 10 | 9.9988198340 |
+| Simple-to-build | Absolute edge transform per period | ≥ 0.25 | 0.2535931125 |
+| Simple-to-build | log₁₀ QI | ≤ −4 | -4.0001606014 |
+| Simple-to-build | Mirror ratio | ≤ 0.2 | 0.1999684518 |
+| Simple-to-build | Maximum elongation | ≤ 5 | 4.6251315970 |
+
+The Simple-to-build candidate clears the QI limit by 0.00016060 and the mirror-ratio limit by 0.00003155. These are narrow numerical margins. The MHD replay returned nine objective pairs and nine zero violations. Every vacuum well is positive. Three additional trial mixtures failed the official tolerance and were excluded. The published MHD reference includes one boundary above tolerance and two that need tolerance. [Seven original strict members and raw limits](problem3/README.md#entirely-strict-seven-boundary-mhd-front) · [Two added members and rejected trials](problem3/README.md#filling-gaps-in-the-strict-mhd-front)
+
+## Reproduction
+
+The input checkout was a fresh remote clone of `ed4c3d2ebcd1c8f334ddf3630c14ee721d374fdd`. The install used a new CPython 3.11.18 virtual environment with system site packages disabled, the branch’s pinned dependencies and a cached local native wheel for booz-xform 0.0.9. All 166 installed dependency versions exactly matched the committed pins, and the dependency checker found them compatible. All 50 installed ConStellaration package files matched the published 0.2.6 wheel. Its SHA-256 is `1bf58ade757b6fefa8bf3bf8bc2b74d9aa94e0d454f4ddcc49db0bd9d848c9a9`. Scoring uses the package's GeometricalProblem.evaluate, SimpleToBuildQIStellarator.evaluate and MHDStableQIStellarator.evaluate. The experiment uses fixed Fourier coefficients with no random draws. [PyPI release](https://pypi.org/project/constellaration/0.2.6/) · [Official scoring functions](https://github.com/proximafusion/constellaration/blob/v0.2.6/src/constellaration/problems.py)
+
+Create the pinned environment using the [verified installation commands](https://github.com/swarmland/beat-the-stellarator-baselines/blob/47d93ff/problem1/README.md#clean-installation-on-apple-silicon). Then run the following from the repository root, with that environment’s Python active.
+
+```sh
+python compare_strict.py --jobs 3 > strict-comparison.json
+```
+
+The runner checks each candidate against the published score and fresh reference score. It requires exactly zero normalized violation for each submitted member. The official baseline and candidate results, scalar constraints, all nine MHD objective pairs and a video summary are linked below. The seven parent MHD boundaries are stored separately from the two new boundaries in the transcript. [Fresh run](evidence/strict-comparison.json) · [MHD parent boundaries](problem3/evidence/all-strict-front.json) · [Video](evidence/strict-comparison.mp4)
+
+SciPy emitted a cross-section root-finder progress warning during evaluation. The runner completed all three comparisons.

@@ -1,0 +1,281 @@
+[
+  {
+    "index": 0,
+    "fraction": 0.5,
+    "changes": [
+      [
+        "r_cos",
+        1,
+        4,
+        -0.0006
+      ],
+      [
+        "r_cos",
+        2,
+        4,
+        -0.0006
+      ],
+      [
+        "z_sin",
+        2,
+        4,
+        0.0006
+      ]
+    ],
+    "objectives": [
+      [
+        9.809421004141997,
+        false
+      ],
+      [
+        10.907778110825214,
+        true
+      ]
+    ],
+    "violation": 0.0,
+    "vacuum_well": 7.08314696525857e-05,
+    "absolute_edge_transform": 0.25166309101352374,
+    "log10_qi": -3.638971850743325,
+    "mirror_ratio": 0.23871185568063788,
+    "flux_compression": 0.8823886841827461,
+    "screening_set_hypervolume": 131.4118097451294
+  },
+  {
+    "index": 1,
+    "fraction": 0.5,
+    "changes": [
+      [
+        "r_cos",
+        1,
+        4,
+        -0.0007
+      ],
+      [
+        "r_cos",
+        2,
+        4,
+        -0.0007
+      ],
+      [
+        "z_sin",
+        2,
+        4,
+        0.0007
+      ]
+    ],
+    "objectives": [
+      [
+        9.814097914423172,
+        false
+      ],
+      [
+        10.912336044271907,
+        true
+      ]
+    ],
+    "violation": 0.0,
+    "vacuum_well": 0.00016834368749652428,
+    "absolute_edge_transform": 0.2516528313615189,
+    "log10_qi": -3.634466536908979,
+    "mirror_ratio": 0.24032105224919878,
+    "flux_compression": 0.8813342769663555,
+    "screening_set_hypervolume": 131.4116679393198
+  },
+  {
+    "index": 2,
+    "fraction": 0.5,
+    "changes": [
+      [
+        "r_cos",
+        1,
+        4,
+        -0.0008
+      ],
+      [
+        "r_cos",
+        2,
+        4,
+        -0.0008
+      ],
+      [
+        "z_sin",
+        2,
+        4,
+        0.0008
+      ]
+    ],
+    "objectives": [
+      [
+        9.821882375139802,
+        false
+      ],
+      [
+        10.916877092932982,
+        true
+      ]
+    ],
+    "violation": 0.0,
+    "vacuum_well": 0.0002650758779345699,
+    "absolute_edge_transform": 0.2516400371452048,
+    "log10_qi": -3.62901554570954,
+    "mirror_ratio": 0.24193700099128546,
+    "flux_compression": 0.8769701742713958,
+    "screening_set_hypervolume": 131.41471837038287
+  },
+  {
+    "index": 3,
+    "fraction": 0.5,
+    "change": [
+      "r_cos",
+      1,
+      4,
+      -0.0005
+    ],
+    "objectives": [
+      [
+        9.805528575085404,
+        false
+      ],
+      [
+        10.913623317977107,
+        true
+      ]
+    ],
+    "violation": 0.004736168392301865,
+    "vacuum_well": -0.0004736168392301866,
+    "absolute_edge_transform": 0.2518709341794349,
+    "log10_qi": -3.671861426795252,
+    "mirror_ratio": 0.23374279436270665,
+    "flux_compression": 0.8898151402640421
+  },
+  {
+    "index": 4,
+    "fraction": 0.5,
+    "change": [
+      "r_cos",
+      1,
+      4,
+      0.0005
+    ],
+    "objectives": [
+      [
+        9.75044247121697,
+        false
+      ],
+      [
+        10.846844663389463,
+        true
+      ]
+    ],
+    "violation": 0.0059111752152857175,
+    "vacuum_well": -0.0005911175215285718,
+    "absolute_edge_transform": 0.2514673756322841,
+    "log10_qi": -3.6112542903801157,
+    "mirror_ratio": 0.2245840528902644,
+    "flux_compression": 0.8893608206003513
+  },
+  {
+    "index": 5,
+    "fraction": 0.5,
+    "change": [
+      "r_cos",
+      2,
+      4,
+      -0.0005
+    ],
+    "objectives": [
+      [
+        9.801791101873215,
+        false
+      ],
+      [
+        10.877511673118034,
+        true
+      ]
+    ],
+    "violation": 0.0023781432538878765,
+    "vacuum_well": -0.00023781432538878767,
+    "absolute_edge_transform": 0.2510492204567391,
+    "log10_qi": -3.617112561528077,
+    "mirror_ratio": 0.2319203255469595,
+    "flux_compression": 0.8845669514615068
+  },
+  {
+    "index": 6,
+    "fraction": 0.5,
+    "change": [
+      "r_cos",
+      2,
+      4,
+      0.0005
+    ],
+    "objectives": [
+      [
+        9.7578555975759,
+        false
+      ],
+      [
+        10.882646194299538,
+        true
+      ]
+    ],
+    "violation": 0.008332264243907655,
+    "vacuum_well": -0.0008332264243907656,
+    "absolute_edge_transform": 0.2522422352066977,
+    "log10_qi": -3.656570184464086,
+    "mirror_ratio": 0.2263378382128933,
+    "flux_compression": 0.897777905766905
+  },
+  {
+    "index": 7,
+    "fraction": 0.5,
+    "change": [
+      "z_sin",
+      2,
+      4,
+      -0.0005
+    ],
+    "objectives": [
+      [
+        9.802599409712887,
+        false
+      ],
+      [
+        10.887577332630318,
+        true
+      ]
+    ],
+    "violation": 0.006942536884300345,
+    "vacuum_well": -0.0006942536884300345,
+    "absolute_edge_transform": 0.2512365931193299,
+    "log10_qi": -3.640557469712425,
+    "mirror_ratio": 0.22859631376302297,
+    "flux_compression": 0.890990625081961
+  },
+  {
+    "index": 8,
+    "fraction": 0.5,
+    "change": [
+      "z_sin",
+      2,
+      4,
+      0.0005
+    ],
+    "objectives": [
+      [
+        9.757624030738054,
+        false
+      ],
+      [
+        10.872593694970115,
+        true
+      ]
+    ],
+    "violation": 0.0037623867238843994,
+    "vacuum_well": -0.00037623867238843994,
+    "absolute_edge_transform": 0.2520845431633181,
+    "log10_qi": -3.6445330051062492,
+    "mirror_ratio": 0.22966187565537716,
+    "flux_compression": 0.8908680256048779
+  }
+]
