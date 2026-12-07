@@ -95,3 +95,7 @@ A fresh clone of commit `9394889` used the published ConStellaration 0.2.6 evalu
 SciPy emitted a cross-section root-finder progress warning. The official evaluator returned all nine objective pairs and violations.
 
 ![Objective pairs for the seven- and nine-member strict fronts and the three rejected mixtures](evidence/strict-gap-front.png)
+
+## Compare the archived and extended fronts
+
+Run `python problem3/front.py compare` to score both sets in the same environment. The published hypervolume is 129.796069251409 and the four-boundary replay gives 129.7960646568415. Adding one strictly feasible boundary gives 129.804123210722, a small +0.00621% gain over the published score. Of the inherited points, zero-based indices 2 and 3 rely on tolerance and index 0 is excluded. The replay logs each difference from the archive and all five raw constraints for the addition. SciPy emitted a cross-section progress warning and the evaluator returned all objective pairs. [Clean comparison report](evidence/archived-front-comparison.json)
