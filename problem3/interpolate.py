@@ -18,6 +18,13 @@ TRIALS = ((1, 3, .25), (1, 3, .5), (1, 3, .75), (1, 2, .25), (1, 2, .5), (2, 0, 
 STRICT_TRIALS = tuple((1, 3, t) for t in (0.025, 0.05, 0.10, 0.15))
 
 
+def dominates(first, second):
+    first = [value if minimize else -value for value, minimize in first]
+    second = [value if minimize else -value for value, minimize in second]
+    pairs = list(zip(first, second, strict=True))
+    return all(a <= b for a, b in pairs) and any(a < b for a, b in pairs)
+
+
 def interpolate(parents, i, j, fraction):
     first, second = parents[i], parents[j]
     if first.n_field_periods != second.n_field_periods or not (
@@ -71,15 +78,31 @@ def main():
     trials = json.loads((ROOT / "evidence" / filename).read_text())
     if [tuple(t["mixture"]) for t in trials] != list(specs):
         raise ValueError("Trial evidence disagrees with configured mixtures")
-    chosen = [t["mixture"] for t in trials if t["feasible"]]
+    eligible = [t for t in trials if t["feasible"]]
     if args.positive_well:
-        chosen = [t["mixture"] for t in trials if t["violation"] == 0 and t["constraints"]["vacuum_well"] > 0]
+        eligible = [t for t in eligible if t["violation"] == 0 and t["constraints"]["vacuum_well"] > 0]
+    archive_objectives = json.loads(archive["objectives"])
+    archive_violations = json.loads(archive["feasibilities"])
+    feasible_objectives = [
+        obj for obj, violation in zip(archive_objectives, archive_violations, strict=True)
+        if violation <= problems._DEFAULT_RELATIVE_TOLERANCE
+    ] + [t["objectives"] for t in eligible]
+    chosen = [
+        t["mixture"] for t in eligible
+        if not any(dominates(obj, t["objectives"]) for obj in feasible_objectives)
+    ]
     additions = [interpolate(parents, *spec) for spec in chosen]
     result = problem.evaluate(parents + additions)
     gain = result.score / archive["score"] - 1
     print(json.dumps({
         "selected_mixtures": chosen, "archived_score": archive["score"],
         "result": result.model_dump(), "relative_gain": gain,
+        "screening": [
+            {"mixture": t["mixture"], "selected": t["mixture"] in chosen,
+             "objectives": t["objectives"], "violation": t["violation"],
+             "vacuum_well": t["constraints"]["vacuum_well"]}
+            for t in trials
+        ],
         "added_boundaries": [json.loads(x.model_dump_json()) for x in additions],
         "scoring_seconds": time.monotonic() - start,
     }, indent=2))
