@@ -2,9 +2,34 @@
 import argparse
 import hashlib
 import json
+import time
 
 from interpolate import ROOT, SHA256, SurfaceRZFourier, forward_model, interpolate, problems
 import numpy as np
+
+WELL_FRACTIONS = (0.025, 0.05, 0.10)
+
+
+def checks_for_members(design, result):
+    evidence = ROOT / "evidence"
+    parent_checks = json.loads((evidence / "all-strict-trials.json").read_text())
+    original = next(t for t in parent_checks if t["parent"] == 1 and t["amplitude"] == 0)
+    repairs = [parent_checks[i] for i in design["selected_trials"]]
+    well_checks = json.loads((evidence / "well-trials.json").read_text())
+    mixtures = [
+        {**t["constraints"], "objectives": t["objectives"], "violation": t["violation"],
+         "mixture": t["mixture"]}
+        for t in well_checks if t["mixture"][2] in WELL_FRACTIONS
+    ]
+    midpoint = json.loads((evidence / "repaired-midpoint.json").read_text())
+    members = [original, *repairs, *mixtures, midpoint]
+    for check, objectives in zip(members, result.objectives, strict=True):
+        if check["violation"] != 0 or check["vacuum_well"] <= 0:
+            raise ValueError("Individual evidence failed the nominal feasibility check")
+        for (recorded, direction), (replay, minimize) in zip(check["objectives"], objectives, strict=True):
+            if direction != minimize or abs(recorded - replay) > 1e-5:
+                raise ValueError("A member did not reproduce the individual objective pair")
+    return members
 
 
 def shifted(shape, amplitude):
@@ -42,12 +67,15 @@ def main():
         for index in design["selected_trials"]:
             parent, amplitude = design["trials"][index]
             boundaries.append(shifted(parents[parent], amplitude))
-        boundaries.extend(interpolate(parents, 1, 3, f) for f in (0.025, 0.05, 0.10))
+        boundaries.extend(interpolate(parents, 1, 3, f) for f in WELL_FRACTIONS)
         boundaries.append(shifted(interpolate(parents, 1, 3, 0.5), 0.0008))
+        start = time.monotonic()
         result = problem.evaluate(boundaries)
         report = dict(archive_score=archive["score"], result=result.model_dump(),
                       relative_gain=result.score / archive["score"] - 1,
-                      boundaries=[json.loads(b.model_dump_json()) for b in boundaries])
+                      scoring_seconds=time.monotonic()-start,
+                      boundaries=[json.loads(b.model_dump_json()) for b in boundaries],
+                      member_checks=checks_for_members(design, result))
     print(json.dumps(report, indent=2))
     if args.mode == "score" and (any(result.feasibility) or result.score <= archive["score"]):
         raise SystemExit("At least one nominal feasibility or published hypervolume comparison failed")
