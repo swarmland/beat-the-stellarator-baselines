@@ -113,3 +113,10 @@ Run `python problem3/front.py compare` to score both sets in the same environmen
 Run `python problem3/paired.py` to score the four published boundaries plus both signed 0.00005 changes to the radial cosine coefficient of archived boundary 1. The six-boundary set reaches 129.808486699888, up 0.0043634892 from the five-boundary replay and about 0.00957% from the published set. Both additions have zero normalized violation. Archived boundaries 2 and 3 still rely on tolerance, and the evaluator excludes archived boundary 0. SciPy issued a cross-section progress warning during the clean replay and returned all six objective pairs. [Fresh score and exact added boundaries](evidence/paired-confirmation.json) · [Replay video](evidence/paired.mp4)
 
 The fresh nine-member run checks that both retained midpoint objective pairs match their screening measurements. It records the three rejected trials alongside the selected boundaries, and all nine official violations are zero. Hypervolume increases by 0.6046522340 over the seven-boundary set. [Nine-member confirmation](evidence/strict-gap-confirmation.json)
+
+
+## Twelve-boundary strict front
+
+The official evaluator scores 132.067310547600, **+1.74985%** over the published 129.796069251409. It gains 0.680015221 over the nine-member set and 0.152299102 over the tolerance-assisted extension. All twelve official violations are zero. The three new members are two short mixtures from lower endpoint 1 and a repaired 5% mixture from upper endpoint 0. The repaired addition has a narrow log₁₀ QI margin of 0.00330932.
+
+Run `python problem3/lower_gap.py` to replay the complete set and compare against both earlier fronts. Use `--trial TRIAL_ID` to rerun one of the 17 recorded screens. The trial log includes the mirror-limited larger corrections, the higher-well candidate that crossed the QI limit, and the six finite-difference probes used to fit the accepted upper repair. SciPy emitted a cross-section progress warning in the full run, which returned every objective pair. [Trial records](evidence/lower-gap-trials.json) · [Full set and exact boundaries](evidence/lower-gap-front.json)
