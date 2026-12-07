@@ -1,0 +1,157 @@
+{
+  "constellaration": "0.2.6",
+  "results": [
+    {
+      "benchmark": "geometrical",
+      "published_source": "https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/resolve/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/geometrical/2025-07-02T06-59-39.077726_geometrical_results.json",
+      "published_score": 0.9694573991433482,
+      "expected_score": 0.9696509349523795,
+      "score": 0.9696509349523795,
+      "relative_gain": 0.00019963312385096188,
+      "objectives": [
+        [
+          [
+            1.2731415854285844,
+            true
+          ]
+        ]
+      ],
+      "normalized_violations": [
+        0.0
+      ],
+      "scoring_seconds": 28.795274999924004
+    },
+    {
+      "benchmark": "simple_to_build",
+      "published_source": "https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/resolve/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/simple_to_build/2025-07-01T19-59-48.038381_simple_to_build_results.json",
+      "published_score": 0.4307230550411947,
+      "expected_score": 0.432195528374453,
+      "score": 0.432195528374453,
+      "relative_gain": 0.0034186081195897167,
+      "objectives": [
+        [
+          [
+            8.64391056748906,
+            false
+          ]
+        ]
+      ],
+      "normalized_violations": [
+        0.0
+      ],
+      "scoring_seconds": 61.07604720792733
+    },
+    {
+      "benchmark": "mhd_stable",
+      "published_source": "https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/resolve/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/mhd_stable/2025-07-02T07-38-21.817193_mhd_stable_results.json",
+      "published_score": 129.796069251409,
+      "expected_score": 131.38729532643924,
+      "score": 131.38729532643924,
+      "relative_gain": 0.012259431924306785,
+      "objectives": [
+        [
+          [
+            8.459090325457344,
+            false
+          ],
+          [
+            9.977968697119193,
+            true
+          ]
+        ],
+        [
+          [
+            5.602045596998929,
+            false
+          ],
+          [
+            7.938084709478113,
+            true
+          ]
+        ],
+        [
+          [
+            11.058210448627769,
+            false
+          ],
+          [
+            11.968713454362131,
+            true
+          ]
+        ],
+        [
+          [
+            8.523686771547519,
+            false
+          ],
+          [
+            10.019664733519472,
+            true
+          ]
+        ],
+        [
+          [
+            8.588261598447096,
+            false
+          ],
+          [
+            10.061694072438668,
+            true
+          ]
+        ],
+        [
+          [
+            8.711677881398273,
+            false
+          ],
+          [
+            10.146768638040264,
+            true
+          ]
+        ],
+        [
+          [
+            9.821882375139802,
+            false
+          ],
+          [
+            10.916877092932982,
+            true
+          ]
+        ],
+        [
+          [
+            9.260344271980866,
+            false
+          ],
+          [
+            10.519303547752134,
+            true
+          ]
+        ],
+        [
+          [
+            10.52516209841008,
+            false
+          ],
+          [
+            11.419121337331715,
+            true
+          ]
+        ]
+      ],
+      "normalized_violations": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scoring_seconds": 484.13999462500215
+    }
+  ]
+}
