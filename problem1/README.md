@@ -47,3 +47,11 @@ For a standalone clean comparison, run `python problem1/strict.py --scale 2 --co
 ## Compare fixed radial step lengths
 
 Run `python problem1/scale_sweep.py` to replay scales 1, 2, 4 and 8 with the official evaluator. A candidate must have zero normalized violation and positive slack in all three nominal constraints. Scale 2 gains 0.0000822514 over scale 1. Scale 4 also passes and beats the published benchmark, with a lower score than scale 1. Scale 8 scores below the published benchmark. The report keeps the unsuccessful alternatives and their exact coefficients. [Clean scale sweep](evidence/scale-sweep-confirmation.json)
+
+## Radial repair in the deterministic optimizer
+
+The `nominal-margin-repair` trial applies five radial Fourier edits to the scale-1 optimizer boundary. The published ConStellaration 0.2.6 `GeometricalProblem.evaluate` replay took 96.18 seconds and returned **0.9698097839229751** with exactly zero normalized violation. The relative score increase over the previous optimized candidate is **0.01166%**. The tightest normalized slack increased from **0.0003016604374459497** to **0.0005244746371553255**, a factor of **1.74**. Aspect ratio is 3.9935546673414217, average triangularity is −0.5002622373185777 and absolute edge transform per field period is 0.30018122635250927. [Input hashes, exact boundary, edits and signed constraints](evidence/optimizer-radial-margin-replay.json)
+
+Mixed radial and vertical trial combinations exceeded the nominal triangularity limit. The largest radial extrapolations also missed that limit. The selected radial-only trial clears all three nominal limits. [Published Geometric baseline](https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/resolve/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/geometrical/2025-07-02T06-59-39.077726_geometrical_results.json)
+
+Run `python optimize_strict.py --jobs 3 --output optimized-dataset` and `python verify_dataset.py --jobs 3 --dataset optimized-dataset` from the repository root in the pinned environment. The optimizer audit records the selected variant and Fourier edits. The Geometric `evaluate` helper in `problem1/replay.py` reports the raw constraints for a supplied boundary.

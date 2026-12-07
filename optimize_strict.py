@@ -27,11 +27,20 @@ SCALAR_SEARCH = {
         (0.5, 1.0, 1.5, 2.0),
     ),
 }
-SIMPLE_NOMINAL_MARGIN_REPAIR = (
-    ("r_cos", 1, 4, 1.25e-5),
-    ("r_cos", 1, 3, -1.1082959922975694e-5),
-    ("r_cos", 0, 5, 3e-5),
-)
+NOMINAL_MARGIN_REPAIRS = {
+    "geometrical": (
+        ("r_cos", 1, 4, 0.0012),
+        ("r_cos", 0, 5, 4.2386195579043646e-5),
+        ("r_cos", 1, 3, 0.0007156511538099759),
+        ("r_cos", 1, 5, 0.0012),
+        ("r_cos", 2, 3, -0.0012),
+    ),
+    "simple_to_build": (
+        ("r_cos", 1, 4, 1.25e-5),
+        ("r_cos", 1, 3, -1.1082959922975694e-5),
+        ("r_cos", 0, 5, 3e-5),
+    ),
+}
 
 
 def boundary_json(boundary):
@@ -53,9 +62,10 @@ def search_scalar(name, info, data):
         dict(scale=scale, edits=[(array, row, col, delta * scale) for array, row, col, delta in direction])
         for scale in scales
     ]
-    if name == "simple_to_build":
+    repair = NOMINAL_MARGIN_REPAIRS.get(name)
+    if repair is not None:
         proposals.append(dict(scale=1.0, variant="nominal-margin-repair", edits=[
-            *direction, *SIMPLE_NOMINAL_MARGIN_REPAIR,
+            *direction, *repair,
         ]))
 
     trials = []
