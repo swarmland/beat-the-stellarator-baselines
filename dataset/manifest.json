@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "constellaration": "0.2.6",
+  "benchmarks": {
+    "geometrical": {
+      "file": "geometrical.json",
+      "sha256": "14bec7fefcadf7083b153a900056e12df9dd00e97e047db5ae72a990cc13b98e",
+      "count": 1,
+      "published_source": "https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/resolve/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/geometrical/2025-07-02T06-59-39.077726_geometrical_results.json",
+      "published_score": 0.9694573991433482,
+      "expected_score": 0.9696509349523795,
+      "expected_objectives": [
+        [
+          [
+            1.2731415854285844,
+            true
+          ]
+        ]
+      ],
+      "derivation_records": [
+        "evidence/strict-comparison.json"
+      ]
+    },
+    "simple_to_build": {
+      "file": "simple_to_build.json",
+      "sha256": "45c33e7cb44af9692a3b370dd540f39cc4740afde88e0e93ce148075625927e6",
+      "count": 1,
+      "published_source": "https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/resolve/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/simple_to_build/2025-07-01T19-59-48.038381_simple_to_build_results.json",
+      "published_score": 0.4307230550411947,
+      "expected_score": 0.432195528374453,
+      "expected_objectives": [
+        [
+          [
+            8.64391056748906,
+            false
+          ]
+        ]
+      ],
+      "derivation_records": [
+        "evidence/strict-comparison.json"
+      ]
+    },
+    "mhd_stable": {
+      "file": "mhd_stable.json",
+      "sha256": "14a6ac0bcf42853e48186c44da4d7a84640b02fd18a146104acb11aaa03a6df8",
+      "count": 9,
+      "published_source": "https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/resolve/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/mhd_stable/2025-07-02T07-38-21.817193_mhd_stable_results.json",
+      "published_score": 129.796069251409,
+      "expected_score": 131.38729532643924,
+      "expected_objectives": [
+        [
+          [
+            8.459090325457344,
+            false
+          ],
+          [
+            9.977968697119193,
+            true
+          ]
+        ],
+        [
+          [
+            5.602045596998929,
+            false
+          ],
+          [
+            7.938084709478113,
+            true
+          ]
+        ],
+        [
+          [
+            11.058210448627769,
+            false
+          ],
+          [
+            11.968713454362131,
+            true
+          ]
+        ],
+        [
+          [
+            8.523686771547519,
+            false
+          ],
+          [
+            10.019664733519472,
+            true
+          ]
+        ],
+        [
+          [
+            8.588261598447096,
+            false
+          ],
+          [
+            10.061694072438668,
+            true
+          ]
+        ],
+        [
+          [
+            8.711677881398273,
+            false
+          ],
+          [
+            10.146768638040264,
+            true
+          ]
+        ],
+        [
+          [
+            9.821882375139802,
+            false
+          ],
+          [
+            10.916877092932982,
+            true
+          ]
+        ],
+        [
+          [
+            9.260344271980866,
+            false
+          ],
+          [
+            10.519303547752134,
+            true
+          ]
+        ],
+        [
+          [
+            10.52516209841008,
+            false
+          ],
+          [
+            11.419121337331715,
+            true
+          ]
+        ]
+      ],
+      "derivation_records": [
+        "problem3/evidence/all-strict-confirmation.json",
+        "problem3/evidence/strict-gap-confirmation.json"
+      ]
+    }
+  }
+}
