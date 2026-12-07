@@ -50,3 +50,11 @@ The twelve-boundary strict dataset scores 132.067310547600, up 1.74985% over the
 ## Twenty-two-member MHD continuation
 
 The three published evaluator calls reproduce from the portable dataset with zero violation on each of 24 boundaries. MHD hypervolume is 132.135805685088 (+1.80263% over the published baseline and about +0.06849514 versus the twelve-member set). [Official dataset replay](evidence/continuation-dataset-replay.json)
+
+## Thirty-five-boundary optimizer replay
+
+Six Fourier repairs at interpolation fractions 0.3000, 0.3512, 0.3768, 0.4152, 0.4600 and 0.5500 extend the optimizer through the middle of the lower MHD Pareto gap. The published ConStellaration 0.2.6 `MHDStableQIStellarator.evaluate` replay took 1831.67 seconds and returned hypervolume **133.5230392591844**, with zero normalized violation on all 35 distinct boundaries. The gain is **+0.7047191896754** (+0.53059%) over the 29-boundary optimizer score of 132.818320069509 and **+2.87140%** over the published baseline of 129.796069251409. [Published MHD baseline](https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/resolve/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/mhd_stable/2025-07-02T07-38-21.817193_mhd_stable_results.json)
+
+Each addition has a positive vacuum well. The tightest margins among the six are 0.00098585 for absolute edge transform, 0.00446039 for log10 QI, 0.00116924 for mirror ratio, 0.00114606 for flux compression, and 0.00010662 for vacuum well. Separate exploratory trials at fractions 0.65–0.76 exceeded the nominal flux-compression limit and were excluded. [Raw constraints and complete evaluator output](problem3/evidence/middle-gap-optimizer-replay.json) · [Exact Fourier edits](problem3/optimizer-recipes.json)
+
+In the pinned evaluator environment, run `python optimize_strict.py --jobs 3 --output optimized-dataset` to regenerate the boundaries and the optimizer audit. In a separate invocation, run `python verify_dataset.py --jobs 3 --dataset optimized-dataset` to recompute all three benchmark scores from the exported coefficients.
