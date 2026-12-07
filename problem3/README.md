@@ -78,6 +78,8 @@ The table uses high-fidelity trial measurements. The full set replay recomputed 
 
 SciPy emitted a cross-section root-finder progress warning during the set evaluation. The scorer returned all seven objective pairs and violations.
 
+The fresh set scorer matches each recomputed objective pair against its saved high-fidelity trial and emits all seven constraint records with the complete Fourier boundaries. Every individual record has positive well, and all seven official set violations are zero. [Fresh member-by-member replay](evidence/all-strict-confirmation.json)
+
 ## Filling gaps in the strict MHD front
 
 Two new midpoints raise official hypervolume from **130.782643092437** to **131.387295326439** (+0.60465223). The new front is **+1.22594%** above the published 129.796069251409. All nine boundaries have zero normalized violation. Three candidate mixtures in the lower-aspect-ratio gap failed even the official 0.01 tolerance and were excluded. [Published archive](https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/blob/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/mhd_stable/2025-07-02T07-38-21.817193_mhd_stable_results.json)
