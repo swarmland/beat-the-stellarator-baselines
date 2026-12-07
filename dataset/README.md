@@ -1,8 +1,8 @@
 # Strict ConStellaration boundary dataset
 
-The three JSON files contain one geometric boundary, one Simple-to-build QI boundary and twelve MHD-stable boundaries. Each file is an ordered array of Fourier surface objects accepted by the official `SurfaceRZFourier` model. The twelve MHD boundaries form one set and must be evaluated together for hypervolume.
+The three JSON files contain one geometric boundary, one Simple-to-build QI boundary and twenty-two MHD-stable boundaries. Each file is an ordered array of Fourier surface objects accepted by the official `SurfaceRZFourier` model. The twenty-two MHD boundaries form one set and must be evaluated together for hypervolume.
 
-The [manifest](manifest.json) records each file’s SHA-256 digest, the official evaluator version, the published result source and score, and the measured objective and score of the supplied design. Its derivation paths point to repository records containing the exact deterministic recipes, raw feasibility checks and solver outputs. The first seven MHD objects come from the entirely strict set, followed by two checked midpoints and three lower-gap additions.
+The [manifest](manifest.json) records each file’s SHA-256 digest, the official evaluator version, the published result source and score, and the measured objective and score of the supplied design. Its derivation paths point to repository records containing the exact deterministic recipes, raw feasibility checks and solver outputs. The first seven MHD objects come from the entirely strict set, followed by two checked midpoints and three lower-gap additions. Ten continuation points extend that set.
 
 Set up the pinned environment using the [installation guide](../problem1/README.md#clean-installation-on-apple-silicon), then run this from a fresh checkout.
 
@@ -16,4 +16,6 @@ Run `python -m unittest discover -s tests` to exercise integrity and score gates
 
 The official twelve-boundary MHD set replay reproduced all twelve objective pairs and zero normalized violations. SciPy emitted a cross-section progress warning and the evaluator returned the full set. [Official MHD set replay](../problem3/evidence/lower-gap-front.json)
 
-A separate clean-checkout run of the portable verifier reproduced all three scores and fourteen zero normalized violations. [Official dataset replay](../evidence/dataset-replay-lower-gap.json)
+The prior clean-checkout replay reproduced all three scores with fourteen zero normalized violations. [Prior dataset replay](../evidence/dataset-replay-lower-gap.json)
+
+The clean replay of the expanded dataset returned all three verified scores and 24 zero normalized violations. The 22-boundary MHD front scores 132.135805685088, +1.80263% over the published score. SciPy emitted a cross-section progress warning and the official evaluator returned the complete result. [Expanded dataset replay](../evidence/continuation-dataset-replay.json)

@@ -120,3 +120,9 @@ The fresh nine-member run checks that both retained midpoint objective pairs mat
 The official evaluator scores 132.067310547600, **+1.74985%** over the published 129.796069251409. It gains 0.680015221 over the nine-member set and 0.152299102 over the tolerance-assisted extension. All twelve official violations are zero. The three new members are two short mixtures from lower endpoint 1 and a repaired 5% mixture from upper endpoint 0. The repaired addition has a narrow log₁₀ QI margin of 0.00330932.
 
 Run `python problem3/lower_gap.py` to replay the complete set and compare against both earlier fronts. Use `--trial TRIAL_ID` to rerun one of the 17 recorded screens. The trial log includes the mirror-limited larger corrections, the higher-well candidate that crossed the QI limit, and the six finite-difference probes used to fit the accepted upper repair. SciPy emitted a cross-section progress warning in the full run, which returned every objective pair. [Trial records](evidence/lower-gap-trials.json) · [Full set and exact boundaries](evidence/lower-gap-front.json)
+
+## Lower-gap continuation
+
+Run `python problem3/continue_lower_gap.py` to regenerate the 22-boundary MHD dataset. It starts with the checksum-verified twelve-member set and adds ten distinct designs. Five use short mixtures from lower endpoint 1. Five scale the measured six-coefficient well correction along short mixtures from upper endpoint 0.
+
+The screening log records all sixteen high-fidelity trials and exact edits. Twelve passed the nominal limits, four failed, and ten were selected using the measured objective pairs. Use `python problem3/continue_lower_gap.py --trial 0-0.0425` to remeasure a specific repair, or change the ID to any other recorded trial. Use `python verify_dataset.py --jobs 3` to score the entire portable dataset with the official evaluator. [Screening log and recipes](evidence/lower-gap-continuation-trials.json)
