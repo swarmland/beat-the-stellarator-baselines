@@ -1,0 +1,12 @@
+Clean checkout 8ae3a8e3234386494b5747e99e3f693b8f502846
+CPython 3.11.18, macOS arm64, NetCDF C 4.9.3
+Used the documented pip commands with --no-cache-dir and pybind11==2.13.6.
+Building wheel for booz-xform (pyproject.toml): finished with status 'done'
+Created wheel for booz-xform: filename=booz_xform-0.0.9-cp311-cp311-macosx_26_0_arm64.whl size=271027 sha256=46f5e6e30b4bbbc68b668fd8edbd9fb09660707eb4aa7f3eef4ad8734236e5f4
+python -m pip check
+No broken requirements found.
+Audited against the published ConStellaration 0.2.6 wheel.
+Wheel payload files matched: 50.
+The installed constellaration/problems.py was under the new virtual environment.
+python problem1/replay.py
+Geometric reference score: 0.9694573991440648.

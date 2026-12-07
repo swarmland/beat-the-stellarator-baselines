@@ -8,9 +8,27 @@ python3.11 -m venv .venv
 .venv/bin/python problem1/replay.py
 ```
 
+### Clean installation on Apple Silicon
+
+On CPython 3.11.18 and macOS 26.5.2, the booz-xform 0.0.9 source build required the CMake configuration directory from the pinned pybind11 package. For a new environment, set `NETCDF_DIR` to the prefix containing your NetCDF C headers and library. Then run the following from the repository root.
+
+```sh
+python3.11 -m venv .venv
+export PATH="$PWD/.venv/bin:$PATH"
+python -m pip --isolated install --index-url https://pypi.org/simple --no-cache-dir pybind11==2.13.6
+export CMAKE_PREFIX_PATH="$NETCDF_DIR:$(python -m pybind11 --cmakedir)"
+python -m pip --isolated install --index-url https://pypi.org/simple --no-cache-dir -r problem1/requirements.txt
+python -m pip check
+python -c 'from importlib.metadata import version; from constellaration import problems; print(version("constellaration"), problems.__file__)'
+```
+
+The verified build used NetCDF C 4.9.3. Pip built a native arm64 wheel for booz-xform and reported no broken requirements. The last command should print `0.2.6` and a `problems.py` path under the new virtual environment.
+
 The bundled reference.json is the geometric result that scadena-pf submitted on July 2, 2025. The script checks the complete record against a SHA-256 digest before reading the boundary. Its maximum elongation and normalized constraint violation round to the ALM-NGOpt values in Table 4. The replay evaluates the saved output of that optimizer and uses no random seed. [Archived boundary and full-precision reference](https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/blob/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/geometrical/2025-07-02T06-59-39.077726_geometrical_results.json) · [Benchmark paper, Table 4](https://papers.neurips.cc/paper_files/paper/2025/file/16ad312fea1c72be0fc72be04e8c8555-Paper-Datasets_and_Benchmarks_Track.pdf#page=9)
 
 The official evaluator minimizes maximum elongation. The three constraints cover aspect ratio, average triangularity and the magnitude of edge rotational transform per field period. The evaluator decides feasibility using its published tolerance. The replay reports the raw constraint values, the differences from the archived result, and the time spent scoring and independently extracting the constraints. [Official evaluator v0.2.6](https://github.com/proximafusion/constellaration/blob/v0.2.6/src/constellaration/problems.py)
+
+The baseline replay checks both the rounded paper values and the full-precision archive. The absolute comparison tolerances are 0.000001 each for objective and normalized violation, and 0.00005/9 for score. The objective and violation budgets allow solver drift above the measured errors of 6.45 × 10⁻¹² and 1.91 × 10⁻¹¹ while staying below the paper’s reporting precision. These comparison tolerances apply to replay agreement. The official evaluator supplies the physics feasibility decision.
 
 ## Generate the improved boundary
 

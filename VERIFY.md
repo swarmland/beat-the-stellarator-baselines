@@ -29,7 +29,7 @@ The Simple-to-build candidate clears the QI limit by 0.00016060 and the mirror-r
 
 The input checkout was a fresh remote clone of `ed4c3d2ebcd1c8f334ddf3630c14ee721d374fdd`. The install used a new CPython 3.11.18 virtual environment with system site packages disabled, the branch’s pinned dependencies and a cached local native wheel for booz-xform 0.0.9. All 166 installed dependency versions exactly matched the committed pins, and the dependency checker found them compatible. All 50 installed ConStellaration package files matched the published 0.2.6 wheel. Its SHA-256 is `1bf58ade757b6fefa8bf3bf8bc2b74d9aa94e0d454f4ddcc49db0bd9d848c9a9`. Scoring uses the package's GeometricalProblem.evaluate, SimpleToBuildQIStellarator.evaluate and MHDStableQIStellarator.evaluate. The experiment uses fixed Fourier coefficients with no random draws. [PyPI release](https://pypi.org/project/constellaration/0.2.6/) · [Official scoring functions](https://github.com/proximafusion/constellaration/blob/v0.2.6/src/constellaration/problems.py)
 
-Create the pinned environment using the [verified installation commands](https://github.com/swarmland/beat-the-stellarator-baselines/blob/47d93ff/problem1/README.md#clean-installation-on-apple-silicon). Then run the following from the repository root, with that environment’s Python active.
+Create the pinned environment using the [verified installation commands](problem1/README.md#clean-installation-on-apple-silicon). Then run the following from the repository root, with that environment’s Python active.
 
 ```sh
 python compare_strict.py --jobs 3 > strict-comparison.json
