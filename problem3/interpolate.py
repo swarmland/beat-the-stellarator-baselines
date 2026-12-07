@@ -94,7 +94,7 @@ def main():
     additions = [interpolate(parents, *spec) for spec in chosen]
     result = problem.evaluate(parents + additions)
     gain = result.score / archive["score"] - 1
-    print(json.dumps({
+    output = {
         "selected_mixtures": chosen, "archived_score": archive["score"],
         "result": result.model_dump(), "relative_gain": gain,
         "screening": [
@@ -105,7 +105,19 @@ def main():
         ],
         "added_boundaries": [json.loads(x.model_dump_json()) for x in additions],
         "scoring_seconds": time.monotonic() - start,
-    }, indent=2))
+    }
+    if args.positive_well:
+        archived_violations = result.feasibility[:len(parents)]
+        tolerance = problems._DEFAULT_RELATIVE_TOLERANCE
+        assisted = json.loads((ROOT / "evidence/interpolated-front.json").read_text())
+        assisted_score = assisted["result"]["score"]
+        output.update(
+            tolerance_assisted_score=assisted_score,
+            difference_from_tolerance_assisted_score=result.score - assisted_score,
+            archived_members_using_tolerance=[i for i, v in enumerate(archived_violations) if 0 < v <= tolerance],
+            archived_members_excluded=[i for i, v in enumerate(archived_violations) if v > tolerance],
+        )
+    print(json.dumps(output, indent=2))
     if args.positive_well:
         if not additions or any(result.feasibility[len(parents):]) or gain <= 0:
             raise SystemExit("Zero-violation or positive-gain check failed")
