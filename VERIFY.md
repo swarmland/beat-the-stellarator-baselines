@@ -46,3 +46,7 @@ Run `python compare.py --jobs 3` to reproduce the original smaller gains. The ma
 ## Portable lower-gap MHD extension
 
 The twelve-boundary strict dataset scores 132.067310547600, up 1.74985% over the published MHD score. All twelve official violations are zero. [Full replay](problem3/evidence/lower-gap-front.json) · [Portable dataset](dataset/README.md)
+
+## Twenty-two-member MHD continuation
+
+The three published evaluator calls reproduce from the portable dataset with zero violation on each of 24 boundaries. MHD hypervolume is 132.135805685088 (+1.80263% over the published baseline and about +0.06849514 versus the twelve-member set). [Official dataset replay](evidence/continuation-dataset-replay.json)

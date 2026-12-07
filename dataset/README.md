@@ -17,3 +17,5 @@ Run `python -m unittest discover -s tests` to exercise integrity and score gates
 The official twelve-boundary MHD set replay reproduced all twelve objective pairs and zero normalized violations. SciPy emitted a cross-section progress warning and the evaluator returned the full set. [Official MHD set replay](../problem3/evidence/lower-gap-front.json)
 
 The prior clean-checkout replay reproduced all three scores with fourteen zero normalized violations. [Prior dataset replay](../evidence/dataset-replay-lower-gap.json)
+
+The clean replay of the expanded dataset returned all three verified scores and 24 zero normalized violations. The 22-boundary MHD front scores 132.135805685088, +1.80263% over the published score. SciPy emitted a cross-section progress warning and the official evaluator returned the complete result. [Expanded dataset replay](../evidence/continuation-dataset-replay.json)
