@@ -48,12 +48,14 @@ def main():
     report = evaluate(boundary)
     result = report["result"]
     differences = {key: result[key] - reference[key] for key in ("objective", "feasibility", "score")}
-    print(json.dumps(dict(report, reference=SOURCE, sha256=SHA256, difference_from_archive=differences), indent=2))
+    archive_tolerances = {"objective": 1e-6, "feasibility": 1e-6, "score": 0.00005 / 9}
+    print(json.dumps(dict(report, reference=SOURCE, sha256=SHA256, difference_from_archive=differences,
+                          archive_absolute_tolerances=archive_tolerances), indent=2))
     # Match Table 4 within half of the last reported decimal place.
     if not (report["feasible"]
             and math.isclose(result["objective"], 1.27, abs_tol=0.005)
             and math.isclose(result["feasibility"], 0.0002, abs_tol=0.00005)
-            and abs(differences["score"]) <= 0.00005 / 9):
+            and all(abs(delta) <= archive_tolerances[key] for key, delta in differences.items())):
         raise SystemExit("Reference comparison failed")
 
 
