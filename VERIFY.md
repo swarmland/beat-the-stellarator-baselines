@@ -38,3 +38,7 @@ python compare_strict.py --jobs 3 > strict-comparison.json
 The runner checks each candidate against the published score and fresh reference score. It requires exactly zero normalized violation for each submitted member. The official baseline and candidate results, scalar constraints, all nine MHD objective pairs and a video summary are linked below. The seven parent MHD boundaries are stored separately from the two new boundaries in the transcript. [Fresh run](evidence/strict-comparison.json) · [MHD parent boundaries](problem3/evidence/all-strict-front.json) · [Video](evidence/strict-comparison.mp4)
 
 SciPy emitted a cross-section root-finder progress warning during evaluation. The runner completed all three comparisons.
+
+## Replaying the original comparisons
+
+Run `python compare.py --jobs 3` to reproduce the original smaller gains. The machine-readable report now includes the pinned source URL, evaluator version, relative gain and added boundary’s normalized violation for each benchmark. The original Simple-to-build candidate exceeds three nominal limits. Its violation is 0.00744404, and the published reference also relies on tolerance, with archived violation 0.00903442. On MHD, the addition has zero violation, two inherited members rely on tolerance and one is excluded. The clean rerun completed despite a SciPy cross-section progress warning. [Original-design clean replay](evidence/historical-comparison-replay.json)
