@@ -99,3 +99,7 @@ SciPy emitted a cross-section root-finder progress warning. The official evaluat
 ## Compare the archived and extended fronts
 
 Run `python problem3/front.py compare` to score both sets in the same environment. The published hypervolume is 129.796069251409 and the four-boundary replay gives 129.7960646568415. Adding one strictly feasible boundary gives 129.804123210722, a small +0.00621% gain over the published score. Of the inherited points, zero-based indices 2 and 3 rely on tolerance and index 0 is excluded. The replay logs each difference from the archive and all five raw constraints for the addition. SciPy emitted a cross-section progress warning and the evaluator returned all objective pairs. [Clean comparison report](evidence/archived-front-comparison.json)
+
+## Score both signed radial additions
+
+Run `python problem3/paired.py` to score the four published boundaries plus both signed 0.00005 changes to the radial cosine coefficient of archived boundary 1. The six-boundary set reaches 129.808486699888, up 0.0043634892 from the five-boundary replay and about 0.00957% from the published set. Both additions have zero normalized violation. Archived boundaries 2 and 3 still rely on tolerance, and the evaluator excludes archived boundary 0. SciPy issued a cross-section progress warning during the clean replay and returned all six objective pairs. [Fresh score and exact added boundaries](evidence/paired-confirmation.json) · [Replay video](evidence/paired.mp4)
