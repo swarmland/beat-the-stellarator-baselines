@@ -29,7 +29,22 @@ def evaluate_scale(scale):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scale", type=int, default=1)
-    report = evaluate_scale(parser.parse_args().scale)
+    parser.add_argument("--compare-baseline", action="store_true",
+                        help="Replay the original boundary at the same fidelity")
+    args = parser.parse_args()
+    report = evaluate_scale(args.scale)
+    result = report["result"]
+    if args.compare_baseline:
+        archive, boundary = load_reference()
+        baseline = evaluate(boundary)
+        report.update(
+            archived_score=archive["score"],
+            baseline_replay=baseline,
+            delta_from_replayed_score=result["score"] - baseline["result"]["score"],
+        )
     print(json.dumps(report, indent=2))
-    if not (report["feasible"] and min(report["margins"].values()) > 0 and report["delta_from_archived_score"] > 0):
+    if not (report["feasible"] and result["feasibility"] == 0
+            and min(report["margins"].values()) > 0 and report["delta_from_archived_score"] > 0):
         raise SystemExit("Strict geometric comparison failed")
+    if args.compare_baseline and (not baseline["feasible"] or report["delta_from_replayed_score"] <= 0):
+        raise SystemExit("Candidate did not beat the feasible baseline replay")
