@@ -94,6 +94,19 @@ def dominates(first, second):
     return all(x <= y for x, y in points) and any(x < y for x, y in points)
 
 
+def blend_mhd_boundary(first, second, fraction):
+    if (first.n_field_periods != second.n_field_periods
+            or not (first.is_stellarator_symmetric and second.is_stellarator_symmetric)):
+        raise ValueError("Expected compatible stellarator-symmetric MHD parents")
+    blend = first.model_copy(deep=True)
+    for array in ("r_cos", "z_sin"):
+        left, right = getattr(first, array), getattr(second, array)
+        if left.shape != right.shape:
+            raise ValueError("MHD parent Fourier arrays must have matching shapes")
+        setattr(blend, array, (1 - fraction) * left + fraction * right)
+    return blend
+
+
 def search_mhd(info, data):
     parent_set = [SurfaceRZFourier.model_validate(record) for record in data]
     recipes = json.loads(RECIPES.read_text())
@@ -103,11 +116,8 @@ def search_mhd(info, data):
     eligible = []
     for recipe in recipes:
         start = recipe["from_index"]
-        fraction = recipe["fraction"]
-        first, second = parent_set[start], parent_set[1 - start]
-        blend = first.model_copy(deep=True)
-        for array in ("r_cos", "z_sin"):
-            setattr(blend, array, (1 - fraction) * getattr(first, array) + fraction * getattr(second, array))
+        end = recipe.get("to_index", 1 - start)
+        blend = blend_mhd_boundary(parent_set[start], parent_set[end], recipe["fraction"])
         proposed = edit_boundary(blend, recipe["edits"])
         metrics, _ = forward_model.forward_model(proposed, settings=settings)
         violation = evaluator.compute_feasibility(metrics)

@@ -3662,5 +3662,101 @@
         0.00020711362378046923
       ]
     ]
+  },
+  {
+    "id": "high-gradient-5-7-0.25",
+    "from_index": 5,
+    "to_index": 7,
+    "fraction": 0.25,
+    "amplitude": 0,
+    "edits": []
+  },
+  {
+    "id": "high-gradient-5-7-0.50",
+    "from_index": 5,
+    "to_index": 7,
+    "fraction": 0.5,
+    "amplitude": 0,
+    "edits": []
+  },
+  {
+    "id": "high-gradient-5-7-0.75",
+    "from_index": 5,
+    "to_index": 7,
+    "fraction": 0.75,
+    "amplitude": 0,
+    "edits": []
+  },
+  {
+    "id": "high-gradient-6-8-0.25",
+    "from_index": 6,
+    "to_index": 8,
+    "fraction": 0.25,
+    "amplitude": 0,
+    "edits": []
+  },
+  {
+    "id": "high-gradient-6-8-0.50",
+    "from_index": 6,
+    "to_index": 8,
+    "fraction": 0.5,
+    "amplitude": 0,
+    "edits": []
+  },
+  {
+    "id": "high-gradient-6-8-0.75",
+    "from_index": 6,
+    "to_index": 8,
+    "fraction": 0.75,
+    "amplitude": 0,
+    "edits": []
+  },
+  {
+    "id": "high-gradient-7-6-0.25",
+    "from_index": 7,
+    "to_index": 6,
+    "fraction": 0.25,
+    "amplitude": 0,
+    "edits": []
+  },
+  {
+    "id": "high-gradient-7-6-0.50",
+    "from_index": 7,
+    "to_index": 6,
+    "fraction": 0.5,
+    "amplitude": 0,
+    "edits": []
+  },
+  {
+    "id": "high-gradient-7-6-0.75",
+    "from_index": 7,
+    "to_index": 6,
+    "fraction": 0.75,
+    "amplitude": 0,
+    "edits": []
+  },
+  {
+    "id": "high-gradient-8-2-0.25",
+    "from_index": 8,
+    "to_index": 2,
+    "fraction": 0.25,
+    "amplitude": 0,
+    "edits": []
+  },
+  {
+    "id": "high-gradient-8-2-0.50",
+    "from_index": 8,
+    "to_index": 2,
+    "fraction": 0.5,
+    "amplitude": 0,
+    "edits": []
+  },
+  {
+    "id": "high-gradient-8-2-0.75",
+    "from_index": 8,
+    "to_index": 2,
+    "fraction": 0.75,
+    "amplitude": 0,
+    "edits": []
   }
 ]
