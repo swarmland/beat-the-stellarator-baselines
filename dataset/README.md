@@ -19,3 +19,5 @@ The official twelve-boundary MHD set replay reproduced all twelve objective pair
 The prior clean-checkout replay reproduced all three scores with fourteen zero normalized violations. [Prior dataset replay](../evidence/dataset-replay-lower-gap.json)
 
 The clean replay of the expanded dataset returned all three verified scores and 24 zero normalized violations. The 22-boundary MHD front scores 132.135805685088, +1.80263% over the published score. SciPy emitted a cross-section progress warning and the official evaluator returned the complete result. [Expanded dataset replay](../evidence/continuation-dataset-replay.json)
+
+The [GitHub Actions workflow](../.github/workflows/verify-benchmarks.yml) runs the integrity tests and official scorer on Ubuntu 24.04 with CPython 3.11.18. It runs on dataset or verifier changes and can also be started manually from the repository’s Actions tab. A successful run publishes `verified-scores.json` as the `constellaration-verification` artifact.

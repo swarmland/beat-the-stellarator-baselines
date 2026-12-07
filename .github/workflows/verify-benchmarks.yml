@@ -1,0 +1,52 @@
+name: Verify ConStellaration benchmarks
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/verify-benchmarks.yml"
+      - "dataset/**"
+      - "problem1/requirements.txt"
+      - "tests/**"
+      - "verify_dataset.py"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/verify-benchmarks.yml"
+      - "dataset/**"
+      - "problem1/requirements.txt"
+      - "tests/**"
+      - "verify_dataset.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.11.18"
+      - name: Install the pinned evaluator
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y build-essential gfortran libnetcdf-dev pkg-config
+          python -m pip install pybind11==2.13.6
+          export NETCDF_DIR="$(nc-config --prefix)"
+          export CMAKE_PREFIX_PATH="$NETCDF_DIR:$(python -m pybind11 --cmakedir)"
+          python -m pip install -r problem1/requirements.txt
+          python -m pip check
+      - name: Test integrity and score gates
+        run: python -m unittest discover -s tests -v
+      - name: Score the published dataset with the official evaluator
+        run: python verify_dataset.py --jobs 3 > verified-scores.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: constellaration-verification
+          path: verified-scores.json
+          if-no-files-found: error
