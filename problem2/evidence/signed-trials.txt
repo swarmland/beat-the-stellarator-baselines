@@ -1,0 +1,3 @@
+0 {'objective': 8.614460544522844, 'minimize_objective': False, 'feasibility': 0.009034402363434668, 'score': 0.4307230272261422} 52.87350125005469
+5e-05 {'objective': 8.611942004769073, 'minimize_objective': False, 'feasibility': 0.010653390355826131, 'score': 0.0} 54.689709207974374
+-5e-05 {'objective': 8.616976740964693, 'minimize_objective': False, 'feasibility': 0.0074440431029813015, 'score': 0.4308488370482347} 56.04104887507856

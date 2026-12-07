@@ -1,0 +1,18 @@
+{
+  "objectives": [
+    [
+      9.821882375139802,
+      false
+    ],
+    [
+      10.916877092932982,
+      true
+    ]
+  ],
+  "violation": 0.0,
+  "vacuum_well": 0.0002650758779345699,
+  "absolute_edge_transform": 0.2516400371452048,
+  "log10_qi": -3.62901554570954,
+  "mirror_ratio": 0.24193700099128546,
+  "flux_compression": 0.8769701742713958
+}

@@ -1,0 +1,23 @@
+{
+  "reference": "https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/resolve/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/geometrical/2025-07-02T06-59-39.077726_geometrical_results.json",
+  "sha256": "99449a115231e70d3b4c6a45df53d64d55a9f5bff304bd2b412f3ddea7b38c0d",
+  "scoring_seconds": 65.27401354210451,
+  "total_seconds": 113.32376512512565,
+  "result": {
+    "objective": 1.274883407703417,
+    "minimize_objective": true,
+    "feasibility": 0.00017228691673365493,
+    "score": 0.9694573991440648
+  },
+  "difference_from_archive": {
+    "objective": -6.449285550047534e-12,
+    "feasibility": -1.9115449972689422e-11,
+    "score": 7.166489623955385e-13
+  },
+  "feasible": true,
+  "constraints": {
+    "aspect_ratio": 3.999857278204325,
+    "average_triangularity": -0.4999999378838004,
+    "edge_rotational_transform_over_n_field_periods": 0.2999483139249799
+  }
+}

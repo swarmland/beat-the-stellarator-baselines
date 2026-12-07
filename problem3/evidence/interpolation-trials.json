@@ -1,0 +1,170 @@
+[
+  {
+    "index": 0,
+    "mixture": [
+      1,
+      3,
+      0.25
+    ],
+    "objectives": [
+      [
+        9.106780838948024,
+        false
+      ],
+      [
+        10.410418776364754,
+        true
+      ]
+    ],
+    "violation": 0.0022000638613519667,
+    "feasible": true,
+    "constraints": {
+      "absolute_edge_transform_per_period": 0.25306835608916295,
+      "log10_qi": -3.640383960399765,
+      "edge_mirror_ratio": 0.2362700856861849,
+      "flux_compression": 0.892680398714209,
+      "vacuum_well": -0.0002200063861351967
+    },
+    "seconds": 139.78535875002854
+  },
+  {
+    "index": 1,
+    "mixture": [
+      1,
+      3,
+      0.5
+    ],
+    "objectives": [
+      [
+        9.775275669566549,
+        false
+      ],
+      [
+        10.880080049529896,
+        true
+      ]
+    ],
+    "violation": 0.0053264886425799934,
+    "feasible": true,
+    "constraints": {
+      "absolute_edge_transform_per_period": 0.25167182311645764,
+      "log10_qi": -3.644669012351176,
+      "edge_mirror_ratio": 0.2291255775558864,
+      "flux_compression": 0.8887565540757418,
+      "vacuum_well": -0.0005326488642579994
+    },
+    "seconds": 137.61043504206464
+  },
+  {
+    "index": 2,
+    "mixture": [
+      1,
+      3,
+      0.75
+    ],
+    "objectives": [
+      [
+        10.497043927280536,
+        false
+      ],
+      [
+        11.39192200015453,
+        true
+      ]
+    ],
+    "violation": 0.005628607221285945,
+    "feasible": true,
+    "constraints": {
+      "absolute_edge_transform_per_period": 0.25081562583587275,
+      "log10_qi": -3.651665602052426,
+      "edge_mirror_ratio": 0.22121677956616387,
+      "flux_compression": 0.8783508383686793,
+      "vacuum_well": -0.0005628607221285945
+    },
+    "seconds": 135.02387712500058
+  },
+  {
+    "index": 3,
+    "mixture": [
+      1,
+      2,
+      0.25
+    ],
+    "objectives": [
+      [
+        7.673590389088037,
+        false
+      ],
+      [
+        9.400578221141513,
+        true
+      ]
+    ],
+    "violation": 0.028574716493593402,
+    "feasible": false,
+    "constraints": {
+      "absolute_edge_transform_per_period": 0.252871623464634,
+      "log10_qi": -3.441980839968466,
+      "edge_mirror_ratio": 0.24637570761370453,
+      "flux_compression": 0.9192053780643956,
+      "vacuum_well": -0.0028574716493593405
+    },
+    "seconds": 110.94369108392857
+  },
+  {
+    "index": 4,
+    "mixture": [
+      1,
+      2,
+      0.5
+    ],
+    "objectives": [
+      [
+        6.871164238832002,
+        false
+      ],
+      [
+        8.87008296526389,
+        true
+      ]
+    ],
+    "violation": 0.03565544192285776,
+    "feasible": false,
+    "constraints": {
+      "absolute_edge_transform_per_period": 0.25246194898209323,
+      "log10_qi": -3.375205953269998,
+      "edge_mirror_ratio": 0.24788743762351542,
+      "flux_compression": 0.9178106811090085,
+      "vacuum_well": -0.002877954373187631
+    },
+    "seconds": 121.38814787496813
+  },
+  {
+    "index": 5,
+    "mixture": [
+      2,
+      0,
+      0.25
+    ],
+    "objectives": [
+      [
+        4.895215766391625,
+        false
+      ],
+      [
+        7.390470872914369,
+        true
+      ]
+    ],
+    "violation": 0.06327403698578937,
+    "feasible": false,
+    "constraints": {
+      "absolute_edge_transform_per_period": 0.25823585234940727,
+      "log10_qi": -3.278540870549737,
+      "edge_mirror_ratio": 0.2543893988182231,
+      "flux_compression": 0.904688014510984,
+      "vacuum_well": 0.003813762284293027
+    },
+    "seconds": 166.3124212080147
+  }
+]
