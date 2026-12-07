@@ -14,4 +14,4 @@ The verifier checks every file digest before starting the solvers. It loads the 
 
 Run `python -m unittest discover -s tests` to exercise integrity and score gates without running equilibrium solvers.
 
-The clean replay reproduced all three recorded scores and fourteen zero normalized violations. SciPy emitted a cross-section progress warning during MHD evaluation and returned the complete result. [Official dataset replay](../evidence/dataset-replay-lower-gap.json)
+The official twelve-boundary MHD set replay reproduced all twelve objective pairs and zero normalized violations. SciPy emitted a cross-section progress warning and the evaluator returned the full set. [Official MHD set replay](../problem3/evidence/lower-gap-front.json)
