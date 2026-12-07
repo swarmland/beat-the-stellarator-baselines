@@ -21,3 +21,9 @@ The prior clean-checkout replay reproduced all three scores with fourteen zero n
 The clean replay of the expanded dataset returned all three verified scores and 24 zero normalized violations. The 22-boundary MHD front scores 132.135805685088, +1.80263% over the published score. SciPy emitted a cross-section progress warning and the official evaluator returned the complete result. [Expanded dataset replay](../evidence/continuation-dataset-replay.json)
 
 The [GitHub Actions workflow](../.github/workflows/verify-benchmarks.yml) runs the integrity tests and official scorer on Ubuntu 24.04 with CPython 3.11.18. It runs on dataset or verifier changes and can also be started manually from the repository’s Actions tab. A successful run publishes `verified-scores.json` as the `constellaration-verification` artifact.
+
+## Generate a stricter scoring improvement
+
+Run `python optimize_strict.py --jobs 3 --output optimized-dataset` from the repository root. The optimizer generates local scalar proposals from the stored strict boundaries and well-repaired MHD mixtures from the two lower-gap endpoints. The published evaluator supplies the scores and violations. The command writes a separate portable dataset only when all three results beat the stored incumbents with zero normalized violation. The output’s `optimizer-audit.json` records the tested edits, the measured candidates, and the selected options.
+
+Verify the generated designs with `python verify_dataset.py --jobs 3 --dataset optimized-dataset`. The [optimizer CI workflow](../.github/workflows/optimize-benchmarks.yml) runs both commands in the pinned Linux environment and publishes the generated data, audit, and independent scores together.
