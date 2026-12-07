@@ -109,3 +109,5 @@ Run `python problem3/front.py compare` to score both sets in the same environmen
 ## Score both signed radial additions
 
 Run `python problem3/paired.py` to score the four published boundaries plus both signed 0.00005 changes to the radial cosine coefficient of archived boundary 1. The six-boundary set reaches 129.808486699888, up 0.0043634892 from the five-boundary replay and about 0.00957% from the published set. Both additions have zero normalized violation. Archived boundaries 2 and 3 still rely on tolerance, and the evaluator excludes archived boundary 0. SciPy issued a cross-section progress warning during the clean replay and returned all six objective pairs. [Fresh score and exact added boundaries](evidence/paired-confirmation.json) · [Replay video](evidence/paired.mp4)
+
+The fresh nine-member run checks that both retained midpoint objective pairs match their screening measurements. It records the three rejected trials alongside the selected boundaries, and all nine official violations are zero. Hypervolume increases by 0.6046522340 over the seven-boundary set. [Nine-member confirmation](evidence/strict-gap-confirmation.json)

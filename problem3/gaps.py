@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import math
+import time
 
 from interpolate import ROOT, SurfaceRZFourier, forward_model, interpolate, problems
 
@@ -35,11 +36,19 @@ def main():
         trials = json.loads((ROOT / "evidence/strict-gap-trials.json").read_text())
         if [tuple(t["mixture"]) for t in trials] != list(TRIALS):
             raise ValueError("Trial records disagree with the configured mixtures")
-        keep = [t["mixture"] for t in trials if t["violation"] == 0 and t["vacuum_well"] > 0]
+        accepted = [t for t in trials if t["violation"] == 0 and t["vacuum_well"] > 0]
+        keep = [t["mixture"] for t in accepted]
         additions = [interpolate(parents, *spec) for spec in keep]
+        start = time.monotonic()
         result = problem.evaluate(parents + additions)
+        for trial, objectives in zip(accepted, result.objectives[len(parents):], strict=True):
+            for (recorded, direction), (replay, minimize) in zip(trial["objectives"], objectives, strict=True):
+                if direction != minimize or abs(recorded - replay) > 1e-5:
+                    raise ValueError("A selected addition did not reproduce its screening objectives")
         output = dict(result=result.model_dump(), selected=keep, previous_score=prev["result"]["score"],
-                      published_score=prev["archive_score"], additions=[json.loads(b.model_dump_json()) for b in additions])
+                      published_score=prev["archive_score"], additions=[json.loads(b.model_dump_json()) for b in additions],
+                      gain_over_parent_set=result.score-prev["result"]["score"],
+                      screening=trials, scoring_seconds=time.monotonic()-start)
     print(json.dumps(output, indent=2))
     if args.mode == "score" and (any(result.feasibility) or result.score <= prev["result"]["score"]):
         raise SystemExit("Strict feasibility or hypervolume comparison failed")
