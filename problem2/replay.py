@@ -52,14 +52,22 @@ def main():
     report = evaluate(boundary)
     report["reference"] = SOURCE
     report["boundary_sha256_including_record"] = SHA256
+    report["boundary"] = json.loads(boundary.model_dump_json())
     report["difference_from_archive"] = {
         key: report["result"][key] - reference[key] for key in ("objective", "score", "feasibility")
     }
+    archive_tolerances = {"objective": 1e-5, "score": 1e-6, "feasibility": 1e-6}
+    report["archive_absolute_tolerances"] = archive_tolerances
+    report["relies_on_official_tolerance"] = (
+        report["feasible"] and report["result"]["feasibility"] > 0
+    )
     print(json.dumps(report, indent=2))
     if not (report["feasible"]
             and abs(report["result"]["objective"] - 8.61) < 0.005
-            and abs(report["result"]["feasibility"] - 0.009) < 0.0005):
-        raise SystemExit("Table 4 baseline comparison failed")
+            and abs(report["result"]["feasibility"] - 0.009) < 0.0005
+            and all(abs(delta) <= archive_tolerances[key]
+                    for key, delta in report["difference_from_archive"].items())):
+        raise SystemExit("Published baseline comparison failed")
 
 
 if __name__ == "__main__":
