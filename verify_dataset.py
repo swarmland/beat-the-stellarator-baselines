@@ -86,8 +86,9 @@ def verify_entry(entry):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, choices=(1, 2, 3), default=1)
+    parser.add_argument("--dataset", type=Path, default=ROOT, help="Portable dataset directory")
     args = parser.parse_args()
-    manifest, entries = load_dataset(ROOT)
+    manifest, entries = load_dataset(args.dataset)
     if args.jobs == 1:
         results = list(map(verify_entry, entries))
     else:
