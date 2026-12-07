@@ -16,3 +16,5 @@ Individual commands and evidence are available for the [geometric](problem1/READ
 ## Strict three-benchmark comparison
 
 Run `python compare_strict.py --jobs 3` in the pinned environment to score all three published submissions and the new zero-violation designs. [Scores, feasibility and reproduction](VERIFY.md)
+
+Replay the exact submitted Fourier boundaries directly from the [strict benchmark dataset](dataset/README.md).
