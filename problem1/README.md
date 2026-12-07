@@ -19,3 +19,7 @@ From the same environment, run `.venv/bin/python problem1/improve.py`. The deter
 ## Candidate with positive nominal margins
 
 Run `.venv/bin/python problem1/strict.py` to reconstruct and score the six-coefficient radial correction to the first improved design. The search estimated the gradients of maximum elongation and the three raw constraints using one-sided steps of 0.00003 and the high-fidelity forward model. A linear program minimized the predicted elongation within a box of radius 0.0003. The target limits were 3.99975 for aspect ratio, −0.50015 for triangularity, and 0.3001 for absolute edge transform per period. The replay applies the resulting rounded steps and reports measurements from the official evaluator and forward model.
+
+## Signed single-coefficient search
+
+Run `python problem1/signed_search.py` to evaluate the archived boundary and all four signed changes of the radial cosine coefficient with poloidal index 1 and toroidal index 0. The first improving accepted step is +0.0002. The official score is 0.9694854267146759, a small gain of about 0.00289% over the published 0.9694573991433482. Its normalized violation is 0.0001928430, and its triangularity and edge transform miss their nominal limits. This comparison uses the official tolerance, as does the archived reference. The geometric scale-2 correction in the strict comparison has a higher score and zero violation. [Four trials, raw constraints and reconstructed first improvement](evidence/signed-search.json)
