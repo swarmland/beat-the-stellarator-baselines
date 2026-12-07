@@ -27,6 +27,11 @@ SCALAR_SEARCH = {
         (0.5, 1.0, 1.5, 2.0),
     ),
 }
+SIMPLE_NOMINAL_MARGIN_REPAIR = (
+    ("r_cos", 1, 4, 1.25e-5),
+    ("r_cos", 1, 3, -1.1082959922975694e-5),
+    ("r_cos", 0, 5, 3e-5),
+)
 
 
 def boundary_json(boundary):
@@ -44,24 +49,33 @@ def search_scalar(name, info, data):
     evaluator_type, direction, scales = SCALAR_SEARCH[name]
     evaluator = evaluator_type()
     incumbent = SurfaceRZFourier.model_validate(data[0])
+    proposals = [
+        dict(scale=scale, edits=[(array, row, col, delta * scale) for array, row, col, delta in direction])
+        for scale in scales
+    ]
+    if name == "simple_to_build":
+        proposals.append(dict(scale=1.0, variant="nominal-margin-repair", edits=[
+            *direction, *SIMPLE_NOMINAL_MARGIN_REPAIR,
+        ]))
+
     trials = []
     best = None
-    for scale in scales:
-        edits = [(array, row, col, delta * scale) for array, row, col, delta in direction]
-        proposed = edit_boundary(incumbent, edits)
+    for proposal in proposals:
+        proposed = edit_boundary(incumbent, proposal["edits"])
         result = evaluator.evaluate(proposed)
-        trial = dict(scale=scale, edits=edits, result=result.model_dump())
+        trial = dict(proposal, result=result.model_dump())
         trials.append(trial)
         if result.feasibility == 0 and result.score > info["expected_score"] and (
             best is None or result.score > best[1].score
         ):
-            best = proposed, result, scale
+            best = proposed, result, trial
     if best is None:
         raise ValueError(f"{name}: no generated design beats the incumbent with zero violation")
-    boundary, result, scale = best
-    return [boundary_json(boundary)], result.score, [[(result.objective, result.minimize_objective)]], {
-        "selected_scale": scale, "trials": trials, "normalized_violations": [result.feasibility],
-    }
+    boundary, result, selected = best
+    audit = dict(selected_scale=selected["scale"], trials=trials, normalized_violations=[result.feasibility])
+    if "variant" in selected:
+        audit["selected_variant"] = selected["variant"]
+    return [boundary_json(boundary)], result.score, [[(result.objective, result.minimize_objective)]], audit
 
 
 def dominates(first, second):
