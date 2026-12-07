@@ -60,6 +60,8 @@ A fresh remote clone at `82d28d94626b575fa2eedd647fe0bb5b48e39b55` used the audi
 
 SciPy emitted a cross-section root-finder progress warning during the full set evaluation. The evaluator returned all eight objective pairs and violations.
 
+For an independent comparison of both midpoint shapes, run `python problem3/repair.py score --well-comparison`. It re-evaluates the full set, then measures the original and repaired midpoint at the same fidelity. The signed correction raises vacuum well from −0.0005326489 to +0.0002650759 and reduces nominal violation to zero. [Full replay and before-and-after constraints](evidence/midpoint-repair-confirmation.json)
+
 ## Entirely strict seven-boundary MHD front
 
 The official evaluator gives **130.782643092437** hypervolume against **129.796069251409** published (+0.98657384, **+0.76010%**). All seven normalized violations are zero. All seven vacuum wells are positive. The published set includes two points that need the official 0.01 tolerance. [Published archive](https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/blob/987d91f5785e62e6dc9f26561d5b3878dd3c0dcd/mhd_stable/2025-07-02T07-38-21.817193_mhd_stable_results.json)
